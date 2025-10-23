@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DearDoc | Clinic Login</title>
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+  <style>
+    .auth-card {
+      background: linear-gradient(145deg, #ffffff, #e0f7f4);
+      padding: 35px 25px;
+      border-radius: 15px;
+      box-shadow: 0 6px 25px rgba(0,0,0,0.15);
+      text-align: center;
+      transition: 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+    }
+
+    .auth-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    /* Back button */
+    .back-btn {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background: none;
+      border: none;
+      color: #1f8e5a;
+      font-size: 20px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .back-btn:hover {
+      color: #166c44;
+    }
+
+    .auth-card h2 {
+      margin-bottom: 30px;
+      color: #1f8e5a;
+      font-size: 24px;
+    }
+
+    .input-group {
+      position: relative;
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    .input-group i.lock-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #888;
+      font-size: 18px;
+    }
+
+    .input-group i.toggle-password {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 18px;
+      color: #888;
+      cursor: pointer;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 12px 40px 12px 40px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+
+    .input-group input:focus {
+      border-color: #1f8e5a;
+      outline: none;
+    }
+
+    .btn-auth {
+      width: 100%;
+      padding: 12px;
+      background-color: #1f8e5a;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn-auth:hover {
+      background-color: #166c44;
+    }
+
+    .register-link {
+      margin-top: 15px;
+      font-size: 14px;
+      text-align: center;
+    }
+
+    .register-link a {
+      color: #1f8e5a;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .register-link a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 500px) {
+      .auth-card {
+        padding: 25px 15px;
+      }
+      .auth-card h2 {
+        font-size: 20px;
+      }
+      .input-group input {
+        font-size: 14px;
+        padding: 10px 35px 10px 35px;
+      }
+      .input-group i.lock-icon,
+      .input-group i.toggle-password {
+        font-size: 16px;
+      }
+      .btn-auth {
+        font-size: 14px;
+        padding: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="auth-container">
+    <div class="auth-card">
+      <button class="back-btn" onclick="history.back()"><i class='bx bx-arrow-back'></i></button>
+      <h2><i class='bx bx-clinic'></i> Clinic Login</h2>
+      <form action="/clinic/login" method="POST">
+
+        <div class="input-group">
+  <i class='bx bx-envelope lock-icon'></i>
+  <input type="email" name="email" placeholder="Email" required>
+</div>
+
+
+        <div class="input-group">
+          <i class='bx bx-lock lock-icon'></i>
+          <input type="password" name="password" placeholder="Password" required>
+          <i class='bx bx-show toggle-password'></i>
+        </div>
+
+        <button type="submit" class="btn-auth">Login</button>
+      </form>
+
+      <p class="register-link">Don't have an account? <a href="/clinic/register">Register here</a></p>
+    </div>
+  </div>
+
+  <script>
+    // Toggle password visibility
+    document.querySelectorAll(".toggle-password").forEach(icon => {
+      icon.addEventListener("click", () => {
+        const input = icon.previousElementSibling;
+        if (input.type === "password") {
+          input.type = "text";
+          icon.classList.replace("bx-show", "bx-hide");
+        } else {
+          input.type = "password";
+          icon.classList.replace("bx-hide", "bx-show");
+        }
+      });
+    });
+  </script>
+</body>
+</html>

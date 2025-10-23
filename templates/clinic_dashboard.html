@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clinic Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif;}
+body{background:#ffffff;display:flex;justify-content:center;align-items:center;min-height:100vh;}
+.dashboard{width:100%;height:700px;background:#E0E5FF;display:flex;overflow:hidden;position:relative;}
+.sidebar{width:80px;background:#310303;display:flex;flex-direction:column;align-items:center;padding:20px 0;gap:25px;position:relative;justify-content:flex-start;}
+.sidebar button{background:none;border:none;font-size:20px;cursor:pointer;position:relative;transition:all 0.2s;}
+/* Remove background change, use a vertical line for active */
+.sidebar button.active {
+    background-color: transparent; /* keep button background normal */
+    color: #fff;                   /* optional, highlight icon color */
+    border-left: 2px solid #ffffff; /* vertical line on the left */
+    border-radius: 0;              /* no rounding */
+}
+
+.sidebar button::after{content:attr(data-tooltip);position:absolute;left:80px;top:50%;transform:translateY(-50%);background:#333;color:#fff;padding:5px 10px;border-radius:6px;font-size:13px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity 0.2s ease,left 0.2s ease;}
+.sidebar button:hover::after{opacity:1;left:90px;}
+
+.sidebar-bottom {
+    margin-top: auto;
+    margin-bottom: 10px;
+}
+
+.settings {
+    position: relative; /* dropdown will be relative to this */
+}
+
+.settings button {
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+}
+.settings button::after{content:attr(data-tooltip);position:absolute;left:80px;top:50%;transform:translateY(-50%);background:#333;color:#fff;padding:5px 10px;border-radius:6px;font-size:13px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity 0.2s ease,left 0.2s ease;}
+ 
+
+.settings button:hover::after {
+    opacity: 1;
+}
+
+.settings .dropdown {
+    display: none;          /* hidden by default */
+    position: absolute;     /* relative to .settings */
+    top: -120%;              /* just below the button */
+    left: 440%;              /* center it horizontally */
+    transform: translateX(-50%);
+    background: #310303;
+    border-radius: 10px;
+    min-width: 140px;
+    z-index: 1000;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.settings .dropdown a {
+    display: block;
+    padding: 10px 15px;
+    color: #fff;
+    text-decoration: none;
+}
+
+.settings .dropdown a:hover {
+    background: #4e0808;
+    border-radius: 10px;
+}
+
+.main {
+    flex: 1;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    overflow-y: auto;
+    min-height: 500px; /* ensure main area doesn't collapse */
+}
+
+.panel {
+    display: none;
+    flex-direction: column;
+    min-height: 400px; /* keeps panel height even if empty */
+}
+
+.panel.active {
+    display: flex; /* flex to fill main properly */
+}
+
+.header{display:flex;align-items:center;justify-content:space-between;}
+.header-left {
+    display: flex;           /* horizontal layout */
+    align-items: center;     /* vertically center image and text */
+    gap: 15px;               /* space between image and text */
+}
+
+.header-left h1{font-size:22px;font-weight:700;}
+.header-info {
+    display: flex;
+    flex-direction: column;
+    font-size: 14px;
+    color: #333;
+}
+.header-right{display:flex;align-items:center;gap:20px;}
+.header-image img {
+    width: 120px;             /* smaller profile image */
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #ccc;
+}
+.header-image img:hover{transform:scale(1.05);border-color:#5b9bd5;}
+.dropdown{display:none;position:absolute;right:-90px;top:35px;background:#310303;border-radius:10px;box-shadow:0 9px 10px rgba(0,0,0,0.1);z-index:9999;}
+.dropdown a{display:block;padding:10px 20px;text-decoration:none;color:#fff;cursor:pointer;}
+.dropdown a:hover{background:#4e0808;border-radius:10px;}
+.stats-cards{display:flex;gap:20px;margin-top:10px;}
+.card{background:#fff;border-radius:20px;padding:20px;flex:1;box-shadow:0 10px 20px rgba(0,0,0,0.05);cursor:pointer;transition:transform 0.2s;}
+.card:hover{transform:translateY(-5px);}
+.card h2{font-size:16px;color:#555;}
+.card p{font-size:20px;font-weight:600;margin-top:10px;}
+.feature-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:20px;}
+.feature-card{background:#fff;border-radius:20px;padding:30px;text-align:center;box-shadow:0 10px 20px rgba(0,0,0,0.05);cursor:pointer;transition:transform 0.2s;}
+.feature-card:hover{transform:translateY(-5px);}
+.feature-card span{font-size:40px;display:block;margin-bottom:10px;}
+.feature-card h3{font-size:18px;margin-bottom:5px;}
+.feature-card p{color:#666;font-size:14px;}
+.panel{display:none;}
+.panel.active{display:block;}
+.modal{display:none;position:fixed;z-index:1000;left:0;top:0;width:100%;height:100%;background:rgba(0,0,0,0.5);justify-content:center;align-items:center;}
+.modal-content{background:#fff;border-radius:20px;width:500px;padding:30px;position:relative;animation:fadeIn 0.3s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-20px);}to{opacity:1;transform:translateY(0);}}
+.close{position:absolute;top:15px;right:20px;font-size:24px;cursor:pointer;color:#555;}
+.profile-header{text-align:center;margin-bottom:25px;}
+.profile-header img{width:90px;height:90px;border-radius:50%;margin-bottom:10px;cursor:pointer;}
+.profile-info{display:flex;flex-direction:column;gap:15px;}
+.info-item{display:flex;align-items:center;border:1px solid #ddd;border-radius:12px;padding:8px 12px;justify-content:space-between;}
+.info-item label{width:120px;color:#333;font-weight:600;}
+.info-item input{flex:1;border:none;outline:none;background:transparent;font-size:15px;}
+.edit-btn{border:none;background:transparent;cursor:pointer;font-size:16px;}
+.save-btn{background:#6C63FF;color:#fff;border:none;padding:10px 18px;border-radius:10px;cursor:pointer;font-weight:600;}
+/* ===== BASE STYLES ===== */
+body {
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    background: #f4f6fc;
+}
+
+/* ===== DASHBOARD LAYOUT ===== */
+.dashboard {
+    flex-direction: row;
+    height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 80px;
+    flex-shrink: 0;
+}
+.sidebar button {
+    font-size: 22px;
+}
+
+/* Main content */
+.main {
+    flex: 1;
+    padding: 20px 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    overflow-y: auto;
+}
+
+/* Header */
+.header {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.header-left {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 15px;
+}
+
+.header-image img {
+    width: 100px;
+    height: 100px;
+}
+
+/* Stats Cards */
+.stats-cards {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+.card {
+    flex: 1 1 220px; /* shrink for smaller screens */
+}
+
+/* Feature Cards */
+.feature-cards {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+/* Panels */
+.panel {
+    flex-direction: column;
+}
+
+/* Modals */
+.modal-content {
+    width: 90%;
+    max-width: 500px;
+}
+
+
+/* ===== RESPONSIVE MEDIA QUERIES ===== */
+
+/* Tablets / iPad */
+@media (max-width: 1024px) {
+    .dashboard {
+        flex-direction: column;
+        height: auto;
+    }
+    .sidebar {
+        width: 100%;
+        display: flex;
+        flex-direction: row;
+        justify-content: space-around;
+        padding: 10px 0;
+        gap: 0;
+    }
+    .sidebar button::after,
+    .settings button::after {
+        display: none; /* hide tooltips on small screens */
+    }
+    .header-left {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .stats-cards {
+        flex-direction: column;
+    }
+}
+
+/* Mobile phones */
+@media (max-width: 768px) {
+    .feature-cards {
+        grid-template-columns: 1fr; /* one card per row */
+    }
+    .header-image img {
+        width: 80px;
+        height: 80px;
+    }
+    .card p {
+        font-size: 18px;
+    }
+    .modal-content {
+        padding: 20px;
+    }
+    .info-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+    .info-item label {
+        width: 100%;
+    }
+    .settings {
+    position: relative; /* parent relative */
+}
+
+.settings .dropdown {
+    display: none;          /* hidden by default */
+    position: absolute;     /* relative to .settings */
+    top: 100%;              /* directly below the button */
+    left: 50%;              /* center horizontally */
+    transform: translateX(-50%);
+    background: #310303;
+    border-radius: 10px;
+    min-width: 140px;
+    z-index: 1000;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.settings .dropdown a {
+    display: block;
+    padding: 10px 15px;
+    color: #fff;
+    text-decoration: none;
+}
+
+.settings .dropdown a:hover {
+    background: #4e0808;
+    border-radius: 10px;
+}
+/* Make modal scrollable if content is too tall */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    justify-content: center;
+    align-items: center;
+    overflow-y: auto; /* allow scrolling */
+    padding: 20px; /* add some space around modal on small screens */
+}
+
+.modal-content {
+    max-height: 70vh; /* don't exceed viewport height */
+    overflow-y: auto; /* scroll if content overflows */
+    width: 430px;
+    padding: 30px;
+}
+
+    .profile-header img {
+        width: 60px;
+        height: 60px;
+    }
+    .profile-header h2 {
+        font-size: 16px;
+    }
+    .profile-header p {
+        font-size: 12px;
+    }
+    .profile-info .info-item label,
+    .profile-info .info-item input {
+        font-size: 12px;
+    }
+    .save-btn {
+        padding: 6px 12px;
+        font-size: 13px;
+    }
+}
+
+
+
+/* Extra small mobile */
+@media (max-width: 480px) {
+    .main {
+        padding: 15px;
+    }
+    .feature-card {
+        padding: 20px;
+    }
+    .header-left h1 {
+        font-size: 18px;
+    }
+    .settings {
+    position: relative; /* parent relative */
+}
+
+.settings .dropdown {
+    display: none;          /* hidden by default */
+    position: absolute;     /* relative to .settings */
+    top: 100%;              /* directly below the button */
+    left: 50%;              /* center horizontally */
+    transform: translateX(-50%);
+    background: #310303;
+    border-radius: 10px;
+    min-width: 140px;
+    z-index: 1000;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.settings .dropdown a {
+    display: block;
+    padding: 10px 15px;
+    color: #fff;
+    text-decoration: none;
+}
+
+.settings .dropdown a:hover {
+    background: #4e0808;
+    border-radius: 10px;
+}
+/* Make modal scrollable if content is too tall */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    justify-content: center;
+    align-items: center;
+    overflow-y: auto; /* allow scrolling */
+    padding: 20px; /* add some space around modal on small screens */
+}
+
+.modal-content {
+    max-height: 70vh; /* don't exceed viewport height */
+    overflow-y: auto; /* scroll if content overflows */
+    width: 420px;
+    padding: 30px;
+}
+
+    .profile-header img {
+        width: 50px;
+        height: 50px;
+    }
+    .profile-header h2 {
+        font-size: 14px;
+    }
+    .profile-header p {
+        font-size: 11px;
+    }
+    .profile-info .info-item label,
+    .profile-info .info-item input {
+        font-size: 11px;
+    }
+    .save-btn {
+        padding: 5px 10px;
+        font-size: 12px;
+    }
+
+    
+}
+/* Base table styling */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+table th, table td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: center;
+}
+
+/* Panel padding */
+.panel {
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+/* Cards for stats */
+.stats-cards {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.stats-cards .card {
+    flex: 1 1 150px;
+    background-color: #f2f2f2;
+    padding: 20px;
+    text-align: center;
+    border-radius: 8px;
+}
+
+/* Responsive for tablets and mobile */
+@media screen and (max-width: 1024px) {
+    /* Shrink table font size */
+    table th, table td {
+        padding: 6px;
+        font-size: 14px;
+    }
+
+    /* Stack stats cards vertically */
+    .stats-cards {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    table, thead, tbody, th, td, tr {
+        display: block;
+        width: 100%;
+    }
+
+    table thead {
+        display: none; /* hide headers on mobile */
+    }
+
+    table tr {
+        margin-bottom: 15px;
+        border: 1px solid #ddd;
+        padding: 10px;
+        border-radius: 8px;
+        background-color: #fff;
+    }
+
+    table td {
+        display: flex;
+        justify-content: flex-start; /* align label & value at start */
+        padding: 8px 0;
+        border: none;
+        border-bottom: 1px solid #eee;
+    }
+
+    table td::before {
+        content: attr(data-label);
+        font-weight: bold;
+        margin-right: 10px;
+        width: 120px; /* optional fixed width for labels */
+        text-align: left; /* <-- ensure label is at start/left */
+    }
+
+    table td:last-child {
+        border-bottom: 0;
+    }
+}
+
+
+
+</style>
+</head>
+<body>
+
+<input type="file" id="imageUpload" style="display:none;" accept="image/*">
+
+<div class="dashboard">
+  <div class="sidebar">
+    <button id="btnDashboard" data-tooltip="Dashboard" class="active">🏠</button>
+    <button id="btnAppointments" data-tooltip="Appointments">📅</button>
+    <button id="btnAccepted" data-tooltip="Accepted">✅</button>
+    <button id="btnDeclined" data-tooltip="Declined">❌</button>
+    <button id="btnRecords" data-tooltip="Records">📖</button>
+    <button id="btnFeedback" data-tooltip="Feedback">💬</button>
+    <div class="sidebar-bottom">
+      <div class="settings">
+        <button id="settingsBtn" data-tooltip="Settings">⚙️</button>
+        <div class="dropdown" id="settingsMenu">
+          <a id="editProfile">Edit Profile</a>
+          <a href="#" id="logoutBtn">Logout</a>
+
+        </div>
+      </div>
+    </div>
+  </div>
+<div class="main">
+  <div class="header">
+   <div class="header-left">
+    <div class="header-image">
+        <img id="profilePic" src="{{ profile_image }}" alt="Profile">
+    </div>
+    <div class="header-info">
+        <h1 id="welcomeHeader">Welcome, {{ clinic_name }}!</h1>
+        <p id="headerEmail">Email: {{ clinic_email }}</p>
+        <p id="headerPhone">Phone: {{ clinic_phone }}</p>
+    </div>
+</div>
+
+  </div>
+
+
+
+    <!-- Panels -->
+   <!-- Dashboard Stats & Feature Cards -->
+<div class="panel active" id="sectionDashboard">
+  <div class="stats-cards">
+    <div class="card"><h2>Patients Today</h2><p id="todayCount">{{ today_count }}</p></div>
+<div class="card"><h2>Patients Tomorrow</h2><p id="tomorrowCount">{{ tomorrow_count }}</p></div>
+
+  </div>
+  <div class="feature-cards">
+    <div class="feature-card" data-target="appointments"><span>📅</span><h3>Appointments</h3><p>View pending appointment requests</p></div>
+    <div class="feature-card" data-target="accepted"><span>✅</span><h3>Accepted</h3><p>See accepted appointments</p></div>
+    <div class="feature-card" data-target="declined"><span>❌</span><h3>Declined</h3><p>View declined appointments</p></div>
+    <div class="feature-card" data-target="records"><span>📖</span><h3>Records</h3><p>See completed appointments</p></div>
+    <div class="feature-card" data-target="feedback"><span>💬</span><h3>Feedback</h3><p>Check patient feedback</p></div>
+  </div>
+</div>
+<!-- Panels -->
+<div class="panel" id="sectionAppointments">
+  <h3>📅 Pending Appointment Requests</h3>
+
+  {% if pending_appointments %}
+    <table style="width: 100%; border-collapse: collapse; margin-top: 10px; text-align: center;">
+      <thead>
+        <tr style="background-color: #f2f2f2;">
+          <th style="border: 1px solid #ddd; padding: 8px; text-align: center;">Patient</th>
+          <th style="border: 1px solid #ddd; padding: 8px; text-align: center;">Age</th>
+          <th style="border: 1px solid #ddd; padding: 8px; text-align: center;">Guardian</th>
+          <th style="border: 1px solid #ddd; padding: 8px; text-align: center;">Contact</th>
+          <th style="border: 1px solid #ddd; padding: 8px; text-align: center;">Date</th>
+          <th style="border: 1px solid #ddd; padding: 8px; text-align: center;">Time</th>
+          <th style="border: 1px solid #ddd; padding: 8px; text-align: center;">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for app in pending_appointments %}
+        <tr>
+  <td data-label="Patient">{{ app.patient_name }}</td>
+  <td data-label="Age">{{ app.patient_age }}</td>
+  <td data-label="Guardian">{{ app.guardian }}</td>
+  <td data-label="Contact">{{ app.contact_number }}</td>
+  <td data-label="Date">{{ app.appointment_date }}</td>
+  <td data-label="Time">{{ app.appointment_time | datetimeformat }}</td>
+  <td data-label="Actions">
+    <div style="display:flex; justify-content:flex-start; gap:10px;">
+      <button onclick="updateStatus({{ app.id }}, 'Accepted')" style="background-color:#4CAF50;color:white;border:none;padding:5px 10px;cursor:pointer;">
+        Accept
+      </button>
+      <button onclick="updateStatus({{ app.id }}, 'Declined')" style="background-color:#f44336;color:white;border:none;padding:5px 10px;cursor:pointer;">
+        Decline
+      </button>
+    </div>
+  </td>
+</tr>
+
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p style="text-align: center;">No pending appointments.</p>
+  {% endif %}
+</div>
+
+
+<script>
+async function updateStatus(appointmentId, status) {
+    try {
+        const res = await fetch("/appointments/update_status", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({appointment_id: appointmentId, status: status})
+        });
+
+        const result = await res.json();
+
+        if(result.success){
+            alert(result.message);
+
+            // Save the panel we are on so we can return to it after reload
+            const currentPanel = document.querySelector(".panel.active")?.id || "sectionDashboard";
+            localStorage.setItem("activePanel", currentPanel);
+
+            // Reload the page to reflect changes
+            location.reload();
+
+        } else {
+            alert("Error: " + (result.message || "Unknown"));
+        }
+    } catch(err){
+        alert("Request failed: " + err);
+    }
+}
+
+// On page load, restore the last active panel
+window.addEventListener("DOMContentLoaded", () => {
+    const activePanelId = localStorage.getItem("activePanel");
+    if(activePanelId && document.getElementById(activePanelId)){
+        Object.values(sections).forEach(s => s.classList.remove("active"));
+        document.getElementById(activePanelId).classList.add("active");
+
+        // Update sidebar active button
+        document.querySelectorAll(".sidebar button").forEach(btn => btn.classList.remove("active"));
+        const btn = document.getElementById("btn" + activePanelId.replace("section", ""));
+        if(btn) btn.classList.add("active");
+
+        localStorage.removeItem("activePanel"); // clean up
+    }
+});
+</script>
+
+
+<div class="panel" id="sectionAccepted">
+  <h3>✅ Accepted Appointments</h3>
+  {% if accepted_appointments %}
+    <table style="width: 100%; border-collapse: collapse; margin-top: 10px; text-align: center;">
+      <thead>
+        <tr style="background-color: #f2f2f2;">
+          <th style="border: 1px solid #ddd; padding: 8px; text-align: center;">Patient</th>
+          <th style="border: 1px solid #ddd; padding: 8px; text-align: center;">Age</th>
+          <th style="border: 1px solid #ddd; padding: 8px; text-align: center;">Guardian</th>
+          <th style="border: 1px solid #ddd; padding: 8px; text-align: center;">Contact</th>
+          <th style="border: 1px solid #ddd; padding: 8px; text-align: center;">Date</th>
+          <th style="border: 1px solid #ddd; padding: 8px; text-align: center;">Time</th>
+          <th style="border: 1px solid #ddd; padding: 8px; text-align: center;">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for app in accepted_appointments %}
+         <tr id="accepted-{{ app.id }}">
+    <td data-label="Patient">{{ app.patient_name }}</td>
+    <td data-label="Age">{{ app.patient_age }}</td>
+    <td data-label="Guardian">{{ app.guardian }}</td>
+    <td data-label="Contact">{{ app.contact_number }}</td>
+    <td data-label="Date">{{ app.appointment_date }}</td>
+    <td data-label="Time">{{ app.appointment_time | datetimeformat }}</td>
+    <td data-label="Actions">
+        <button onclick="markDone({{ app.id }})" 
+                style="background-color:#6C63FF;color:white;border:none;padding:5px 10px;cursor:pointer;">
+            Done
+        </button>
+    </td>
+</tr>
+
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p style="text-align: center;">No accepted appointments.</p>
+  {% endif %}
+</div>
+
+<script>
+async function markDone(appointmentId) {
+    try {
+        const res = await fetch("/appointments/mark_done", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({appointment_id: appointmentId})
+        });
+
+        const result = await res.json();
+
+        if(result.success){
+            alert(result.message);
+
+            // Remove row from Accepted panel
+            const row = document.getElementById(`accepted-${appointmentId}`);
+            if(row) row.remove();
+
+            // Add to Completed/Records panel
+            const panel = document.getElementById("sectionRecords");
+            if(panel && result.appointment){
+                const app = result.appointment;
+                const div = document.createElement("div");
+                div.classList.add("info-item");
+                div.innerHTML = `
+                    <label>${app.patient_name} (${app.patient_age} yrs)</label>
+                    <span>${app.appointment_date} ${app.appointment_time}</span>
+                `;
+                panel.appendChild(div);
+            }
+
+            // Add notification dynamically (same as Accept)
+            if(result.notification){
+                showNotification(result.notification);
+            }
+
+        } else {
+            alert("Error: " + (result.message || "Unknown"));
+        }
+    } catch(err){
+        alert("Request failed: " + err);
+    }
+}
+
+// Example function to display notifications dynamically
+function showNotification(message){
+    const notifContainer = document.getElementById("notifContainer");
+    if(notifContainer){
+        const notif = document.createElement("div");
+        notif.className = "notif-item";
+        notif.innerText = message;
+        notifContainer.prepend(notif); // newest on top
+    }
+}
+</script>
+
+<div class="panel" id="sectionDeclined">
+  <h3>❌ Declined Appointments</h3>
+  {% if declined_appointments %}
+    <table style="width: 100%; border-collapse: collapse; margin-top: 10px; text-align: center;">
+      <thead>
+        <tr style="background-color: #f2f2f2;">
+          <th style="border: 1px solid #ddd; padding: 8px; text-align: center;">Patient</th>
+          <th style="border: 1px solid #ddd; padding: 8px; text-align: center;">Age</th>
+          <th style="border: 1px solid #ddd; padding: 8px; text-align: center;">Guardian</th>
+          <th style="border: 1px solid #ddd; padding: 8px; text-align: center;">Contact</th>
+          <th style="border: 1px solid #ddd; padding: 8px; text-align: center;">Date</th>
+          <th style="border: 1px solid #ddd; padding: 8px; text-align: center;">Time</th>
+          <th style="border: 1px solid #ddd; padding: 8px; text-align: center;">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for app in declined_appointments %}
+          <tr id="declined-{{ app.id }}">
+    <td data-label="Patient">{{ app.patient_name }}</td>
+    <td data-label="Age">{{ app.patient_age }}</td>
+    <td data-label="Guardian">{{ app.guardian }}</td>
+    <td data-label="Contact">{{ app.contact_number }}</td>
+    <td data-label="Date">{{ app.appointment_date }}</td>
+    <td data-label="Time">{{ app.appointment_time | datetimeformat }}</td>
+    <td data-label="Actions">
+        <button onclick="deleteAppointment({{ app.id }})" 
+                style="background-color:#f44336;color:white;border:none;padding:5px 10px;cursor:pointer;">
+            Delete
+        </button>
+    </td>
+</tr>
+
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p style="text-align: center;">No declined appointments.</p>
+  {% endif %}
+</div>
+
+<script>
+async function deleteAppointment(appointmentId) {
+    if(!confirm("Are you sure you want to delete this appointment?")) return;
+
+    try {
+        const res = await fetch("/appointments/delete", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({appointment_id: appointmentId})
+        });
+
+        const result = await res.json();
+
+        if(result.success){
+            alert(result.message);
+            // Remove the deleted row from the table
+            const row = document.getElementById("declined-" + appointmentId);
+            if(row) row.remove();
+        } else {
+            alert("Error: " + (result.message || "Unknown"));
+        }
+    } catch(err){
+        alert("Request failed: " + err);
+    }
+}
+</script>
+
+<div class="panel" id="sectionRecords">
+  <h3>📖 Completed Appointments</h3>
+  {% if done_appointments %}
+    <table style="width: 100%; border-collapse: collapse; margin-top: 10px; text-align: center;">
+      <thead>
+        <tr style="background-color: #f2f2f2;">
+          <th style="border: 1px solid #ddd; padding: 8px; text-align: center;">Patient</th>
+          <th style="border: 1px solid #ddd; padding: 8px; text-align: center;">Age</th>
+          <th style="border: 1px solid #ddd; padding: 8px; text-align: center;">Guardian</th>
+          <th style="border: 1px solid #ddd; padding: 8px; text-align: center;">Contact</th>
+          <th style="border: 1px solid #ddd; padding: 8px; text-align: center;">Date</th>
+          <th style="border: 1px solid #ddd; padding: 8px; text-align: center;">Time</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for app in done_appointments %}
+          <tr id="done-{{ app.id }}">
+    <td data-label="Patient">{{ app.patient_name }}</td>
+    <td data-label="Age">{{ app.patient_age }}</td>
+    <td data-label="Guardian">{{ app.guardian }}</td>
+    <td data-label="Contact">{{ app.contact_number }}</td>
+    <td data-label="Date">{{ app.appointment_date }}</td>
+    <td data-label="Time">{{ app.appointment_time | datetimeformat }}</td>
+</tr>
+
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>No completed appointments yet.</p>
+  {% endif %}
+</div>
+<div class="panel" id="sectionFeedback">
+  <h3>💬 Patient Feedback</h3>
+
+  {% if feedback_list %}
+    <!-- Overall Feedback Summary -->
+    <div style="margin-bottom: 10px; font-weight: bold;">
+      Average Rating: {{ average_rating if average_rating else 0 }} / 5 ⭐ &nbsp; | &nbsp;
+      Total Feedbacks: {{ feedback_count }}
+    </div>
+
+    <table style="width: 100%; border-collapse: collapse; text-align: center; margin-top: 10px;">
+      <thead>
+        <tr style="background-color: #f2f2f2;">
+          <th style="border: 1px solid #ddd; padding: 8px;">Patient</th>
+          <th style="border: 1px solid #ddd; padding: 8px;">Feedback</th>
+          <th style="border: 1px solid #ddd; padding: 8px;">Rating</th>
+          <th style="border: 1px solid #ddd; padding: 8px;">Date Submitted</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for fb in feedback_list %}
+          <tr id="feedback-{{ fb.id }}">
+            <td data-label="Patient">{{ fb.patient_name }}</td>
+            <td data-label="Feedback">{{ fb.feedback_text }}</td>
+            <td data-label="Rating">
+              {% for i in range(1,6) %}
+                {% if i <= fb.rating %}
+                  ★
+                {% else %}
+                  ☆
+                {% endif %}
+              {% endfor %}
+            </td>
+            <td data-label="Date Submitted">{{ fb.date_submitted }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p style="text-align: center;">No feedback yet.</p>
+  {% endif %}
+</div>
+
+<style>
+  td[data-label="Rating"] {
+    color: #FFD700; /* Gold stars */
+    font-size: 16px;
+  }
+
+  /* Mobile / iPad responsive table */
+  @media screen and (max-width: 768px) {
+    table, thead, tbody, th, td, tr {
+      display: block;
+      width: 100%;
+    }
+
+    thead tr {
+      display: none; /* hide header */
+    }
+
+    tr {
+      margin-bottom: 15px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      padding: 10px;
+    }
+
+    td {
+      text-align: left;
+      padding: 5px 10px;
+      border: none;
+      position: relative;
+    }
+
+    td::before {
+      content: attr(data-label);
+      font-weight: bold;
+      display: inline-block;
+      width: 120px;
+    }
+  }
+</style>
+
+
+
+<!-- PROFILE MODAL -->
+<div id="profileModal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <div class="profile-header">
+      <img id="profileImagePreview" src="{{ profile_image }}" alt="Clinic">
+      <h2 id="clinicName">{{ clinic_name }}</h2>
+      <p id="clinicEmail">{{ clinic_email }}</p>
+    </div>
+    <div class="profile-info">
+      <div class="info-item"><label>Clinic Name</label><input type="text" readonly value="{{ clinic_name }}"><button class="edit-btn">✏️</button></div>
+      <div class="info-item">
+  <label>Email</label>
+  <input type="email" readonly value="{{ clinic_email }}">
+  <button class="edit-btn">✏️</button>
+</div>
+
+      <div class="info-item"><label>Phone</label><input type="text" readonly value="{{ clinic_phone }}"><button class="edit-btn">✏️</button></div>
+      <div class="info-item"><label>Address</label><input type="text" readonly value="{{ address }}"><button class="edit-btn">✏️</button></div>
+      <div class="info-item"><label>Doctor</label><input type="text" readonly value="{{ doctor_name }}"><button class="edit-btn">✏️</button></div>
+    <div class="info-item">
+  <label>Specialization</label>
+  <select id="specializationInput" style="
+      flex:1;
+      border:none;
+      outline:none;
+      background:transparent;
+      font-size:15px;
+      -webkit-appearance:none;
+      -moz-appearance:none;
+      appearance:none;
+      cursor:pointer;
+  ">
+    <option value="General Medicine" {% if specialization == 'General Medicine' %}selected{% endif %}>General Medicine</option>
+    <option value="Dentistry" {% if specialization == 'Dentistry' %}selected{% endif %}>Dentistry</option>
+    <option value="Dermatology" {% if specialization == 'Dermatology' %}selected{% endif %}>Dermatology</option>
+    <option value="Ophthalmology" {% if specialization == 'Ophthalmology' %}selected{% endif %}>Ophthalmology</option>
+    <option value="ENT" {% if specialization == 'ENT' %}selected{% endif %}>ENT</option>
+    <option value="Pediatrics" {% if specialization == 'Pediatrics' %}selected{% endif %}>Pediatrics</option>
+  </select>
+  
+</div>
+
+    </div>
+    <div style="text-align:right; margin-top:20px;">
+      <button id="saveProfile" class="save-btn">Save Changes</button>
+    </div>
+  </div>
+</div>
+
+
+<script>
+
+// ------------------ Sidebar Navigation ------------------
+const sections = {
+  dashboard: document.getElementById("sectionDashboard"),
+  appointments: document.getElementById("sectionAppointments"),
+  accepted: document.getElementById("sectionAccepted"),
+  declined: document.getElementById("sectionDeclined"),
+  records: document.getElementById("sectionRecords"),
+  feedback: document.getElementById("sectionFeedback")
+};
+
+function showSection(name){
+  Object.values(sections).forEach(s => s.classList.remove("active"));
+  if(sections[name]) sections[name].classList.add("active");
+
+  // Update sidebar active button
+  document.querySelectorAll(".sidebar button").forEach(btn => btn.classList.remove("active"));
+  const btn = document.getElementById("btn"+name.charAt(0).toUpperCase()+name.slice(1));
+  if(btn) btn.classList.add("active");
+}
+
+// Sidebar buttons click
+["Dashboard","Appointments","Accepted","Declined","Records","Feedback"].forEach(btn => {
+  const el = document.getElementById("btn"+btn);
+  if(el) el.onclick = () => showSection(btn.toLowerCase());
+});
+
+// Feature cards click
+document.querySelectorAll(".feature-card").forEach(c => {
+  c.addEventListener("click", () => showSection(c.getAttribute("data-target")));
+});
+
+// ------------------ Settings Dropdown ------------------
+const settingsBtn = document.getElementById("settingsBtn");
+const settingsMenu = document.getElementById("settingsMenu");
+settingsBtn.onclick = ()=>settingsMenu.style.display = settingsMenu.style.display==="block"?"none":"block";
+window.addEventListener("click",(e)=>{if(!settingsBtn.contains(e.target) && !settingsMenu.contains(e.target)) settingsMenu.style.display="none";});
+
+// ------------------ Profile Modal ------------------
+const modal = document.getElementById("profileModal");
+const profilePic = document.getElementById("profilePic");
+const closeBtn = modal.querySelector(".close");
+const editBtns = modal.querySelectorAll(".edit-btn");
+const saveBtn = document.getElementById("saveProfile");
+const imgPreview = document.getElementById("profileImagePreview");
+const imgUpload = document.getElementById("imageUpload");
+
+profilePic.onclick = ()=>modal.style.display="flex";
+document.getElementById("editProfile")?.addEventListener("click",()=>modal.style.display="flex");
+closeBtn.onclick = ()=>modal.style.display="none";
+window.addEventListener("click",(e)=>{if(e.target==modal) modal.style.display="none";});
+
+// image upload
+imgPreview.onclick = ()=>imgUpload.click();
+imgUpload.onchange = (e)=>{
+  const file = e.target.files[0];
+  if(file){
+    const reader = new FileReader();
+    reader.onload = ()=> imgPreview.src = reader.result;
+    reader.readAsDataURL(file);
+  }
+};
+
+// enable editing
+editBtns.forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    const input = btn.previousElementSibling;
+    input.readOnly = false;
+    input.focus();
+  });
+});
+
+// ------------------ Save Profile ------------------
+saveBtn.onclick = async ()=>{
+  const inputs = modal.querySelectorAll("input");
+  const specialization = modal.querySelector("#specializationInput").value;
+
+  const formData = new FormData(); // <-- create the FormData object
+
+  formData.append("clinic_name", inputs[0].value);
+  formData.append("clinic_email", inputs[1].value);
+  formData.append("phone", inputs[2].value);
+  formData.append("address", inputs[3].value);
+  formData.append("doctor_name", inputs[4].value);
+  formData.append("specialization", specialization);
+
+  if(imgUpload.files[0]) formData.append("profile_image", imgUpload.files[0]);
+
+  try{
+    const res = await fetch("/clinic/update_profile",{method:"POST",body:formData});
+    const result = await res.json();
+    if(result.success){
+      alert("Profile updated!");
+      modal.style.display="none";
+      document.getElementById("welcomeHeader").textContent="Welcome, "+inputs[0].value+"!";
+      document.getElementById("clinicName").textContent=inputs[0].value;
+      document.getElementById("clinicEmail").textContent=inputs[1].value;
+      document.getElementById("headerEmail").textContent="Email: "+inputs[1].value;
+      document.getElementById("headerPhone").textContent="Phone: "+inputs[2].value;
+      profilePic.src = result.profile_image;
+      imgPreview.src = result.profile_image;
+    } else alert("Error: "+(result.message||"Unknown"));
+  }catch(err){alert("Request failed: "+err);}
+};
+
+
+
+</script>
+<script>
+  const logoutBtn = document.getElementById("logoutBtn");
+
+  logoutBtn.addEventListener("click", (e) => {
+      e.preventDefault(); // prevent default link
+
+      const confirmed = confirm("Are you sure you want to logout?");
+      if (confirmed) {
+          // Clear all stored data
+          localStorage.clear();
+          sessionStorage.clear();
+
+          // Redirect to index.html
+          window.location.href = "/";  
+
+      }
+  });
+</script>
+
+
+</body>
+</html>

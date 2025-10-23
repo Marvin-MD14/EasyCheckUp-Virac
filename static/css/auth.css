@@ -1,0 +1,141 @@
+/* General body styling */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #e0f7f4, #f0f4f8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* Container for auth forms */
+.auth-container {
+  width: 100%;
+  max-width: 400px;
+  padding: 20px;
+}
+
+/* Card */
+.auth-card {
+  background: #fff;
+  padding: 30px 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  text-align: center;
+  transition: 0.3s ease;
+}
+
+.auth-card:hover {
+  transform: translateY(-3px);
+}
+
+/* Title */
+.auth-card h2 {
+  margin-bottom: 25px;
+  color: #1f8e5a;
+  font-size: 24px;
+}
+
+/* Input group */
+.input-group {
+  position: relative;
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+/* Lock icon on the left */
+.input-group i.lock-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #888;
+  font-size: 18px;
+}
+
+/* Eye icon on the right */
+.input-group i.toggle-password {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 18px;
+  color: #888;
+  cursor: pointer;
+}
+
+/* Input fields */
+.input-group input {
+  width: 100%;
+  padding: 12px 40px 12px 40px; /* left for lock, right for eye */
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+.input-group input:focus {
+  border-color: #1f8e5a;
+  outline: none;
+}
+
+/* Buttons */
+.btn-auth {
+  width: 100%;
+  padding: 12px;
+  background-color: #1f8e5a;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-auth:hover {
+  background-color: #166c44;
+}
+
+/* Register link */
+.register-link {
+  margin-top: 15px;
+  font-size: 14px;
+  text-align: center;
+}
+
+.register-link a {
+  color: #1f8e5a;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.register-link a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive adjustments */
+@media (max-width: 500px) {
+  .auth-card {
+    padding: 25px 15px;
+  }
+
+  .auth-card h2 {
+    font-size: 20px;
+  }
+
+  .input-group input {
+    font-size: 14px;
+    padding: 10px 35px 10px 35px; /* adjust for smaller screens */
+  }
+
+  .input-group i.lock-icon,
+  .input-group i.toggle-password {
+    font-size: 16px;
+  }
+
+  .btn-auth {
+    font-size: 14px;
+    padding: 10px;
+  }
+}

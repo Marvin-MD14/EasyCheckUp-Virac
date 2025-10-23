@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EasyCheckUp | Find Trusted Clinics in Virac</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <!-- Boxicons CDN -->
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ======= NAVBAR ======= -->
+  <nav class="navbar">
+    <div class="logo"><i class='bx bx-plus-medical'></i> Easy<span>CheckUp</span></div>
+
+    <!-- Hamburger toggle -->
+    <div class="menu-toggle" id="menuToggle">
+      <i class='bx bx-menu'></i>
+    </div>
+
+    <ul id="navMenu">
+      <li><a href="/">Home</a></li>
+      <li><a href="#clinics">Clinics</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li>
+        <div class="login-buttons">
+          <a href="/user/login" class="btn-login user"><i class='bx bx-user'></i> User Login</a>
+          <a href="/clinic/login" class="btn-login clinic"><i class='bx bx-clinic'></i> Clinic Login</a>
+        </div>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- ======= HERO SECTION ======= -->
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Find Trusted Clinics in Virac</h1>
+      <p>Efficient and reliable medical services recommended just for you. Discover nearby clinics that offer quality care and convenience.</p>
+      <div class="hero-buttons">
+        <a href="#" id="btnFindClinics" class="btn-green"><i class='bx bx-search-alt'></i> Find Clinics</a>
+        <a href="#" id="btnBookAppt" class="btn-outline"><i class='bx bx-calendar'></i> Book Appointment</a>
+      </div>
+    </div>
+    <div class="hero-img">
+      <img id="doctorImage" src="{{ url_for('static', filename='img/doctor1.png') }}" alt="Doctor">
+    </div>
+  </section>
+
+  <!-- ======= CLINIC SHOWCASE SECTION ======= -->
+ <section id="clinics" class="clinics">
+  <h2><i class='bx bx-building-house'></i> Featured Clinics in Virac</h2>
+
+  <div class="carousel-wrapper">
+    <button class="carousel-btn left">&lt;</button>
+
+    <div class="carousel-container">
+      <div class="clinic-grid">
+        {% for clinic in clinics %}
+        <div class="clinic-card">
+          <img src="{{ clinic.profile_image }}" alt="{{ clinic.clinic_name }}">
+          <h3>{{ clinic.clinic_name }}</h3>
+          <div class="clinic-info">
+            <p><span>Doctor:</span> {{ clinic.doctor_name }}</p>
+            <p><span>Specialization:</span> {{ clinic.specialization }}</p>
+            <p><span>Phone:</span> {{ clinic.phone_number }}</p>
+            <p><span>Email:</span> {{ clinic.email }}</p>
+            <p><span>Address:</span> {{ clinic.address }}</p>
+          </div>
+          <button class="btn-green openModal"><i class='bx bx-calendar-plus'></i> Book Now</button>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <button class="carousel-btn right">&gt;</button>
+  </div>
+</section>
+
+
+  <!-- ======= SERVICES SECTION ======= -->
+  <section id="services" class="services">
+    <h2><i class='bx bx-heart'></i> Our Services</h2>
+    <div class="service-grid">
+      <div class="service-card">
+        <i class='bx bx-shield-plus'></i>
+        <h3>Verified Clinics</h3>
+        <p>All clinics listed are verified and trusted in Virac.</p>
+      </div>
+      <div class="service-card">
+        <i class='bx bx-time-five'></i>
+        <h3>Book Anytime</h3>
+        <p>24/7 access to booking appointments online.</p>
+      </div>
+      <div class="service-card">
+        <i class='bx bx-user-circle'></i>
+        <h3>Trusted Doctors</h3>
+        <p>Get quality care from highly skilled professionals.</p>
+      </div>
+      <div class="service-card">
+        <i class='bx bx-bulb'></i>
+        <h3>Smart Recommendations</h3>
+        <p>Instantly find clinics that match your needs.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= FOOTER ======= -->
+  <footer id="contact">
+    <div class="footer-content">
+      <div class="footer-about">
+        <h3>About EasyCheckUp</h3>
+        <p>EasyCheckUp helps residents in Virac find reliable and trusted clinics easily. Our system recommends the best healthcare providers near you.</p>
+      </div>
+      <div class="footer-contact">
+        <h3>Contact Info</h3>
+        <p><i class='bx bx-map'></i> Virac, Catanduanes<br>
+           <i class='bx bx-phone'></i> 09991800405<br>
+           <i class='bx bx-envelope'></i> easycheckup2@gmail.com</p>
+      </div>
+      <div class="footer-social">
+  <h3>Follow Us</h3>
+  <p>
+    <a href="https://www.facebook.com/share/1BJczQ8PKi/" target="_blank">
+      <i class='bx bxl-facebook'></i> Facebook
+    </a> |
+    <a href="https://www.instagram.com/easycheckup2?igsh=ZTRyYTJzeGg2c3pj" target="_blank">
+      <i class='bx bxl-instagram'></i> Instagram
+    </a> |
+    <a href="https://www.tiktok.com/@easycheckup7?_t=ZS-90mBzLV5SFE&_r=1" target="_blank">
+      <i class='bx bxl-tiktok'></i> TikTok
+    </a>
+  </p>
+</div>
+
+    <div class="footer-bottom">
+      <p>© 2025 EasyCheckUp. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ======= LOGIN REQUIRED MODAL ======= -->
+  <div id="loginModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2><i class='bx bx-lock'></i> Login Required</h2>
+      <p>You need to log in to view clinics or book appointments.</p>
+      <div class="modal-buttons">
+        <!-- Only User Login is visible -->
+        <a href="/user/login" class="btn-green"><i class='bx bx-user'></i> User Login</a>
+        <a href="/clinic/login" class="btn-outline" style="display:none;"><i class='bx bx-clinic'></i> Clinic Login</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

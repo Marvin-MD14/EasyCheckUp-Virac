@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EasyCheckUp | User Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <!-- Boxicons CDN -->
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+
+  <style>
+/* ======= MODAL STYLING ======= */
+.modal { 
+  display: none; 
+  position: fixed; 
+  top:0; left:0; 
+  width:100%; height:100%; 
+  background: rgba(0,0,0,0.6); 
+  z-index:9999; 
+  overflow:auto; 
+}
+
+.modal-content { 
+  background:#fff; 
+  margin:50px auto; 
+  padding:25px; 
+  border-radius:12px; 
+  width:90%; 
+  max-width:1000px; 
+  max-height:80vh; 
+  overflow-y:auto; 
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  position: relative;
+}
+
+.modal .close { 
+  position:absolute; 
+  top:15px; right:20px; 
+  font-size:28px; 
+  cursor:pointer; 
+  color:#333; 
+  transition: 0.2s;
+}
+
+.modal .close:hover {
+  color:#1abc9c;
+}
+
+.modal-content h2 {
+  margin-top:0;
+  margin-bottom:25px;
+  color:#1abc9c;
+  font-size:1.8rem;
+}
+
+#clinicSearch { 
+  width:100%; 
+  padding:12px; 
+  margin-bottom:5px; 
+  border-radius:8px; 
+  border:1px solid #ccc; 
+  font-size:1rem;
+}
+
+.clinic-list { 
+  display:flex; 
+  flex-direction:column; 
+  gap:20px; 
+}
+
+.clinic-item { 
+  display:flex; 
+  flex-direction:row;
+  justify-content:space-between;
+  gap:20px; 
+  padding:20px; 
+  border:1px solid #eee; 
+  border-radius:12px; 
+  background:#fdfdfd; 
+  transition:0.3s; 
+}
+
+.clinic-item:hover { 
+  box-shadow: 0 6px 18px rgba(0,0,0,0.1); 
+}
+
+.clinic-left {
+  display:flex;
+  gap:20px;
+  flex:1 1 50%;
+}
+
+.clinic-left img { 
+  width:120px; 
+  height:150px; 
+  object-fit:cover; 
+  border-radius:10px; 
+  flex-shrink:0;
+}
+
+.clinic-basic-info {
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-start; /* top-aligns the text */
+  gap:6px;
+  text-align: left;
+
+}
+
+
+.clinic-basic-info h3 { 
+  margin:0; 
+  color:#1abc9c; 
+  font-size:1.3rem; 
+}
+
+.clinic-basic-info div { 
+  font-size:0.95rem; 
+  color:#555; 
+}
+
+.clinic-right {
+  flex:1 1 45%;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.rating { 
+  display:flex; 
+  align-items:center; 
+  gap:5px; 
+  color:#f1c40f;
+}
+
+.feedback-box { 
+  max-height:100px; 
+  overflow-y:auto; 
+  background:#f7f7f7; 
+  padding:10px; 
+  border-radius:8px; 
+  font-size:0.9rem;
+}
+
+.feedback-box p {
+  margin:0 0 5px 0;
+}
+
+.btn-green { 
+  display:inline-block; 
+  padding:8px 15px; 
+  font-size:0.9rem; 
+  border-radius:6px; 
+  background:#1abc9c; 
+  color:#fff; 
+  transition:0.3s;
+  text-decoration:none;
+  text-align:center;
+}
+
+.btn-green:hover { 
+  background:#16a085; 
+}
+
+.star { 
+  color:#f1c40f; 
+  font-size:1rem;
+}
+
+ /* ===== MOBILE MEDIA QUERY ===== */
+@media (max-width: 600px) {
+  .modal-content {
+    width: 95%;
+    margin: 20px auto;
+    padding: 15px;
+  }
+
+  .clinic-item {
+    flex-direction: column;
+  }
+
+  .clinic-left, .clinic-right {
+    flex: 1 1 100%;
+  }
+
+  .clinic-left img {
+    width: 60px;
+    height: 60px;
+  }
+
+  .feedback-box {
+    max-height: 80px;
+  }
+
+  .clinic-right > div:last-child {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  /* Symptom buttons wrap */
+  .symptom-buttons .buttons-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .symptom-buttons .symptom-btn {
+    flex: 1 1 45%;
+    margin-bottom: 5px;
+  }
+}
+
+/* Map modal responsive */
+#mapModal .modal-content {
+  width: 90%;
+  max-width: 800px;
+  height: 70vh;
+}
+</style>
+<style>
+/* ======= FEEDBACK MODAL ======= */
+.feedback-modal {
+  max-width: 420px;
+  background: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  text-align: left;
+}
+
+.feedback-modal h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #1abc9c;
+  border-bottom: 2px solid #1abc9c25;
+  padding-bottom: 8px;
+  margin-bottom: 20px;
+}
+
+.feedback-modal .form-group {
+  margin-bottom: 18px;
+}
+
+.feedback-modal label {
+  display: block;
+  font-weight: 600;
+  color: #444;
+  margin-bottom: 6px;
+}
+
+/* Rating Stars */
+.rating-stars {
+  display: flex;
+  flex-direction: row-reverse; /* make rightmost star = 5 */
+  justify-content: flex-start;
+}
+
+.rating-stars input {
+  display: none; /* hide the radio buttons */
+}
+
+.rating-stars label {
+  font-size: 2rem;
+  color: gray; /* default gray */
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+/* Only the clicked star and all previous stars turn yellow */
+.rating-stars input:checked ~ label,
+.rating-stars input:checked + label,
+.rating-stars input:checked + label ~ label {
+  color: gold;
+}
+/* Comment box */
+.feedback-modal textarea {
+  width: 100%;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 1rem;
+  resize: none;
+  height: 100px;
+  transition: border-color 0.2s ease;
+}
+.feedback-modal textarea:focus {
+  outline: none;
+  border-color: #1abc9c;
+  box-shadow: 0 0 4px rgba(26, 188, 156, 0.4);
+}
+
+/* Submit button */
+.feedback-modal .btn-green.full-width {
+  width: 100%;
+  background: #1abc9c;
+  color: #fff;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.feedback-modal .btn-green.full-width:hover {
+  background: #16a085;
+}
+
+/* ======= FEEDBACK DISPLAY (INSIDE CLINIC LIST) ======= */
+.feedback-box {
+  background: #f9f9f9;
+  border-radius: 10px;
+  padding: 12px 15px;
+  max-height: 130px;
+  overflow-y: auto;
+  border: 1px solid #eee;
+}
+
+.feedback-box p {
+  margin: 0 0 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #eee;
+  line-height: 1.4;
+}
+
+.feedback-box p strong {
+  color: #1abc9c;
+  font-weight: 600;
+}
+
+.feedback-box p:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+/* Scrollbar for feedback box */
+.feedback-box::-webkit-scrollbar {
+  width: 6px;
+}
+.feedback-box::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 6px;
+}
+.feedback-box::-webkit-scrollbar-thumb:hover {
+  background: #aaa;
+}
+</style>
+
+
+</head>
+<body>
+
+<!-- ======= NAVBAR ======= -->
+<nav class="navbar">
+  <div class="logo"><i class='bx bx-plus-medical'></i> Easy<span>CheckUp</span></div>
+  <div class="menu-toggle" id="menuToggle">
+    <i class='bx bx-menu'></i>
+  </div>
+  <ul id="navMenu">
+    <li><a href="/">Home</a></li>
+    <li><a href="#clinics">Clinics</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li>
+      <div class="login-buttons" style="display:flex; align-items:center; gap:10px;">
+        <!-- Your Bookings button -->
+        <a href="#" id="yourBookingsBtn" class="btn-login">
+          <i class='bx bx-calendar'></i> Your Bookings
+        </a>
+<!-- ===== Notification Bell ===== -->
+<a href="#" id="bookingNotification" class="btn-login" style="position:relative;">
+    <i class='bx bx-bell'></i>
+    <span id="notifCount" class="notif-count" style="display:none;">0</span>
+</a>
+
+  <!-- User Logout -->
+<a href="#" class="btn-login user" id="logoutBtn">
+    <i class='bx bx-log-out'></i> Logout
+</a>
+
+<script>
+  const logoutBtn = document.getElementById("logoutBtn");
+
+  logoutBtn.addEventListener("click", (e) => {
+      e.preventDefault(); // prevent default link
+
+      const confirmed = confirm("Are you sure you want to logout?");
+      if (confirmed) {
+          // Clear all stored data
+          localStorage.clear();
+          sessionStorage.clear();
+
+          // Redirect to index.html
+          window.location.href = "/";  
+
+      }
+  });
+</script>
+
+
+
+
+      </div>
+    </li>
+  </ul>
+</nav>
+
+
+<div id="notifModal" class="modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); justify-content:center; align-items:center;">
+    <div class="modal-content" style="background:#fff; padding:20px; border-radius:10px; width:400px; max-height:80%; overflow-y:auto; position:relative;">
+        <span class="close" style="position:absolute; top:10px; right:15px; cursor:pointer; font-size:20px;">&times;</span>
+        <h2>Notifications</h2>
+        <div id="notifList">
+            <p>Loading notifications...</p>
+        </div>
+    </div>
+</div>
+
+<script>
+const notifIcon = document.getElementById("bookingNotification");
+const notifCount = document.getElementById("notifCount");
+const notifModal = document.getElementById("notifModal");
+const notifList = document.getElementById("notifList");
+const modalClose = notifModal.querySelector(".close");
+
+// Load notifications from backend
+async function loadNotifications() {
+    try {
+        const res = await fetch("/notifications");
+        const data = await res.json();
+
+        if (!data.success || !Array.isArray(data.notifications) || data.notifications.length === 0) {
+            notifCount.style.display = "none";
+            notifList.innerHTML = "<p>No notifications</p>";
+            return;
+        }
+
+        const notifications = data.notifications;
+
+        // Update unread badge
+        const unreadCount = notifications.filter(n => n.status === 'Unread').length;
+        if (unreadCount > 0) {
+            notifCount.style.display = "inline-block";
+            notifCount.textContent = unreadCount;
+        } else {
+            notifCount.style.display = "none";
+        }
+
+      notifList.innerHTML = notifications.map(n => `
+    <div class="notif-item" style="margin-bottom:10px; ${n.status === 'Unread' ? 'font-weight:bold;' : ''}">
+        <p>${n.message}</p>
+        <small>${new Date(n.created_at).toLocaleString()}</small>
+        ${n.status === 'Unread' ? `<button onclick="markAsRead(${n.notification_id})" style="
+            margin-top:5px;
+            margin-bottom:5px;
+            padding:5px 10px;
+            background-color:#1abc9c;;
+            color:white;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+            font-size:0.85rem;
+        ">Mark as read</button>` : ''}
+        <hr>
+    </div>
+`).join("");
+
+
+    } catch (err) {
+        console.error("Failed to load notifications:", err);
+        notifCount.style.display = "none";
+        notifList.innerHTML = "<p>Error loading notifications</p>";
+    }
+}
+
+// Mark notification as read
+async function markAsRead(notificationId) {
+    try {
+        const res = await fetch(`/notifications/read/${notificationId}`, { method: "POST" });
+        const data = await res.json();
+        if (data.success) {
+            loadNotifications(); // refresh after marking as read
+        } else {
+            console.error("Failed to mark as read:", data.message);
+        }
+    } catch (err) {
+        console.error("Failed to mark notification as read:", err);
+    }
+}
+
+// Click bell to open modal
+notifIcon.addEventListener("click", (e) => {
+    e.preventDefault();
+    notifModal.style.display = "flex";
+});
+
+// Close modal
+modalClose.addEventListener("click", () => {
+    notifModal.style.display = "none";
+});
+
+// Close modal if click outside content
+window.addEventListener("click", e => {
+    if (e.target === notifModal) notifModal.style.display = "none";
+});
+
+// Initial load and auto-refresh every 30s
+loadNotifications();
+setInterval(loadNotifications, 30000);
+</script>
+
+<style>
+/* ===== Notification Bell ===== */
+#bookingNotification {
+  position: relative;
+  color: #333;
+  font-size: 22px;
+  text-decoration: none;
+}
+
+#bookingNotification:hover {
+  color: #1abc9c; /* subtle hover color */
+}
+
+/* Notification Count Bubble */
+.notif-count {
+  position: absolute;
+  top: -5px;
+  right: -8px;
+  background: #e74c3c;
+  color: #fff;
+  border-radius: 50%;
+  padding: 2px 6px;
+  font-size: 11px;
+  font-weight: bold;
+  box-shadow: 0 0 2px rgba(0,0,0,0.2);
+  animation: pulse 1.2s infinite;
+}
+
+/* Modal Notification Items */
+.notif-item {
+  background: #f9f9f9;
+  padding: 10px;
+  margin-bottom: 8px;
+  border-radius: 8px;
+  border-left: 4px solid #1abc9c;
+}
+.notif-item {
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+  position: relative;
+}
+
+.notif-item.unread {
+  background: #f0f8ff;
+  font-weight: 500;
+}
+
+.mark-read-btn {
+  margin-top: 5px;
+  padding: 3px 8px;
+  font-size: 11px;
+  color: #fff;
+  background-color: #007bff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.mark-read-btn:hover {
+  background-color: #0056b3;
+}
+
+
+.notif-item p {
+  margin: 0;
+  color: #333;
+}
+
+.notif-item small {
+  color: #777;
+  font-size: 0.85rem;
+}
+
+/* Pulse effect */
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.3); opacity: 0.7; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+</style>
+<!-- ======= YOUR BOOKINGS MODAL ======= -->
+<div id="yourBookingsModal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h2><i class='bx bx-calendar'></i> Your Bookings</h2>
+
+    {% if appointments %}
+      <div class="booking-list">
+        {% for booking in appointments %}
+          <div class="booking-item">
+            <div class="booking-info">
+              <h3>{{ booking.clinic_name }}</h3>
+              <p><strong>Date:</strong> {{ booking.appointment_date }} | 
+                 <strong>Time:</strong> {{ booking.appointment_time }}</p>
+              <p><strong>Patient:</strong> {{ booking.patient_name }}
+              {% if booking.guardian %}
+                | <strong>Guardian:</strong> {{ booking.guardian }}
+              {% endif %}
+              </p>
+              <p><strong>Contact:</strong> {{ booking.contact_number }}</p>
+            </div>
+            <div class="booking-actions">
+              <span class="status {{ booking.status|lower }}">{{ booking.status }}</span>
+              {% if booking.status not in ['Accepted', 'Declined', 'Done'] %}
+  <button class="cancel-btn" data-booking-id="{{ booking.id }}">Cancel</button>
+{% endif %}
+
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p>You have no bookings yet.</p>
+    {% endif %}
+  </div>
+</div>
+
+<style>
+/* ===== Your Bookings Modal ===== */
+
+
+#yourBookingsModal .modal-content {
+  width: 90%; /* make it responsive */
+  max-width: 600px; /* limit max width for larger screens */
+  text-align: left;
+  font-family: "Inter", sans-serif;
+  background: #fff;
+  padding: 15px 20px;
+  border-radius: 10px;
+  overflow-y: auto;
+}
+
+.booking-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px; /* slightly more spacing */
+}
+
+.booking-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f8f9fa;
+  border-radius: 8px;
+  padding: 10px 12px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  border: 1px solid #e5e5e5;
+  flex-wrap: wrap; /* allow stacking on small screens */
+}
+
+.booking-left {
+  flex: 1 1 60%;
+  text-align: left;
+  line-height: 1.4;
+}
+
+.booking-left h3 {
+  margin: 0 0 5px 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #222;
+}
+
+.booking-left p {
+  margin: 2px 0;
+  font-size: 14px; /* bigger than before */
+  color: #555;
+}
+
+/* make Date/Time stand out */
+.booking-left p strong {
+  font-weight: 600;
+  color: #222;
+}
+
+.booking-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.status {
+  font-weight: 600;
+  font-size: 14px;
+  color: #007bff;
+}
+
+.cancel-btn {
+  background: #dc3545;
+  color: #fff;
+  padding: 5px 12px;
+  border-radius: 5px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.cancel-btn:hover {
+  background: #c82333;
+}
+
+/* ===== MOBILE RESPONSIVE ===== */
+/* Make booking inputs full width on mobile */
+@media (max-width: 600px) {
+  #bookingForm input[type="date"],
+  #bookingForm input[type="time"] {
+    width: 100%;
+    box-sizing: border-box; /* ensures padding doesn't break width */
+    font-size: 1rem;        /* optional: make text bigger */
+    padding: 10px;          /* optional: bigger tap area */
+  }
+
+
+  .booking-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .booking-right {
+    flex-direction: row;
+    width: 100%;
+    justify-content: flex-start;
+    gap: 10px;
+    margin-top: 5px;
+  }
+
+  .booking-left h3 {
+    font-size: 17px;
+  }
+
+  .booking-left p {
+    font-size: 15px; /* bigger and easier to read */
+  }
+
+  .status,
+  .cancel-btn {
+    font-size: 14px;
+  }
+}
+
+
+</style>
+
+<script>
+const yourBookingsBtn = document.getElementById('yourBookingsBtn');
+const yourBookingsModal = document.getElementById('yourBookingsModal');
+const closeBookingsModal = yourBookingsModal.querySelector('.close');
+
+// ============================
+// Open / Close Modal
+// ============================
+yourBookingsBtn.addEventListener('click', async (e) => {
+  e.preventDefault();
+  yourBookingsModal.style.display = 'flex';
+  await loadUserBookings(); // load bookings dynamically when opened
+});
+
+closeBookingsModal.addEventListener('click', () => yourBookingsModal.style.display = 'none');
+window.addEventListener('click', e => {
+  if (e.target === yourBookingsModal) yourBookingsModal.style.display = 'none';
+});
+
+// ============================
+// Load User Bookings
+// ============================
+async function loadUserBookings() {
+  const list = document.getElementById('bookingsList');
+  list.innerHTML = '<p>Loading...</p>';
+
+  const res = await fetch('/user/bookings');
+  const data = await res.json();
+
+  if (!data.success || !data.bookings.length) {
+    list.innerHTML = '<p>No appointments found.</p>';
+    return;
+  }
+
+  list.innerHTML = '';
+  data.bookings.forEach(booking => {
+    const item = document.createElement('div');
+    item.classList.add('booking-item');
+    item.innerHTML = `
+      <div class="booking-info">
+        <h3>${booking.doctor_name}</h3>
+        <p>Date: ${booking.appointment_date}</p>
+        <p>Time: ${booking.appointment_time}</p>
+        <p>Status: <span class="status ${booking.status.toLowerCase()}">${booking.status}</span></p>
+      </div>
+      ${
+        booking.status === 'Pending'
+          ? `<button class="cancel-btn" data-id="${booking.id}">Cancel</button>`
+          : ''
+      }
+    `;
+    list.appendChild(item);
+  });
+}
+
+// ============================
+// Cancel Appointment
+// ============================
+document.addEventListener('click', async (e) => {
+  if (e.target.classList.contains('cancel-btn')) {
+    const bookingId = e.target.dataset.id;
+    const confirmCancel = confirm("Are you sure you want to cancel your appointment?");
+    if (!confirmCancel) return;
+
+    const res = await fetch(`/user/cancel_booking/${bookingId}`, { method: 'DELETE' });
+    const data = await res.json();
+
+    if (data.success) {
+      alert("Appointment cancelled successfully.");
+      await loadUserBookings(); // refresh list
+    } else {
+      alert(data.message || "Failed to cancel appointment.");
+    }
+  }
+});
+</script>
+
+
+  <!-- ======= HERO SECTION ======= -->
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Find Trusted Clinics in Virac</h1>
+      <p>Efficient and reliable medical services recommended just for you. Discover nearby clinics that offer quality care and convenience.</p>
+      <div class="hero-buttons">
+        <a href="#" id="btnFindClinics" class="btn-green"><i class='bx bx-search-alt'></i> Find Clinics</a>
+        <a href="#clinics" class="btn-outline"><i class='bx bx-calendar'></i> Book Appointment</a>
+      </div>
+    </div>
+    <div class="hero-img">
+      <img id="doctorImage" src="{{ url_for('static', filename='img/doctor1.png') }}" alt="Doctor">
+    </div>
+  </section>
+  
+<!-- ======= FIND CLINICS MODAL ======= -->
+<div id="findClinicModal" class="modal">
+  <div class="modal-content large-modal">
+    <span class="close">&times;</span>
+    <h2><i class='bx bx-search-alt'></i> Find Clinics</h2>
+
+    <!-- Search input -->
+    <input type="text" id="clinicSearch" placeholder="Search by name, specialization or address...">
+
+    <!-- Symptom toggle button -->
+    <section class="symptom-buttons">
+      <button id="toggleSymptoms" class="btn-green">Search from Symptoms</button>
+
+      <div id="symptomContainer" class="buttons-container" style="display:none; margin-top:10px;">
+        <button class="symptom-btn" data-spec="General Medicine">Fever</button>
+        <button class="symptom-btn" data-spec="General Medicine">Headache</button>
+        <button class="symptom-btn" data-spec="General Medicine">Cold / Flu</button>
+
+        <button class="symptom-btn" data-spec="Dentistry">Toothache</button>
+        <button class="symptom-btn" data-spec="Dentistry">Cavities</button>
+
+        <button class="symptom-btn" data-spec="Dermatology">Acne</button>
+        <button class="symptom-btn" data-spec="Dermatology">Rash</button>
+
+        <button class="symptom-btn" data-spec="Ophthalmology">Eye Pain</button>
+        <button class="symptom-btn" data-spec="Ophthalmology">Blurred Vision</button>
+
+        <button class="symptom-btn" data-spec="ENT">Ear Pain</button>
+        <button class="symptom-btn" data-spec="ENT">Sore Throat</button>
+
+        <button class="symptom-btn" data-spec="Pediatrics">Child Fever</button>
+        <button class="symptom-btn" data-spec="Pediatrics">Vaccination</button>
+
+        <button id="resetFilter" class="symptom-btn reset-btn">Show All Clinics</button>
+      </div>
+    </section>
+
+    <!-- Clinic list (unchanged) -->
+    <div class="clinic-list">
+      {% for clinic in clinics %}
+      <div class="clinic-item">
+        <!-- LEFT SIDE -->
+        <div class="clinic-left">
+          <img src="{{ clinic.profile_image }}" alt="{{ clinic.clinic_name }}">
+          <div class="clinic-basic-info">
+            <h3>{{ clinic.clinic_name }}</h3>
+            <div><strong>Doctor:</strong> {{ clinic.doctor_name }}</div>
+            <div><strong>Specialization:</strong> {{ clinic.specialization }}</div>
+            <div><strong>Address:</strong> {{ clinic.address }}</div>
+            <div><strong>Phone:</strong> {{ clinic.phone_number }}</div>
+            <div><strong>Email:</strong> {{ clinic.email }}</div>
+          </div>
+        </div>
+
+        <!-- RIGHT SIDE -->
+        <div class="clinic-right">
+          <div class="rating">
+            {% set avg_rating = clinic.avg_rating or 0 %}
+            {% for i in range(1,6) %}
+              {% if i <= avg_rating %}
+                <i class="bx bxs-star star"></i>
+              {% else %}
+                <i class="bx bx-star star"></i>
+              {% endif %}
+            {% endfor %}
+            <span>({{ clinic.avg_rating or '0' }})</span>
+          </div>
+
+          <div class="feedback-box">
+  {% if clinic.feedback_list %}
+    {% for fb in clinic.feedback_list %}
+      <p><strong>{{ fb.user_name }}:</strong> {{ fb.comment }}</p>
+    {% endfor %}
+  {% else %}
+    <p>No feedback yet.</p>
+  {% endif %}
+</div>
+
+
+          <!-- ACTION BUTTONS -->
+          <div style="display:flex; gap:10px;">
+            <a href="#" class="btn-green book-btn" data-clinic-id="{{ clinic.id }}">
+              <i class='bx bx-calendar-plus'></i> Book
+            </a>
+            <a href="#" class="btn-green feedback-btn" data-clinic-id="{{ clinic.id }}">
+              <i class='bx bx-message-dots'></i> Feedback
+            </a>
+            <button class="btn-green map-btn" data-clinic-name="{{ clinic.clinic_name }}">
+              <i class='bx bx-map'></i> View on Map
+            </button>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const feedbackModal = document.getElementById("feedbackModal");
+  const feedbackForm = document.getElementById("feedbackForm");
+  const feedbackClinicId = document.getElementById("feedbackClinicId");
+  const closeButtons = document.querySelectorAll(".modal .close");
+
+  // Open Feedback Modal
+  document.querySelectorAll(".feedback-btn").forEach(btn => {
+    btn.addEventListener("click", e => {
+      e.preventDefault();
+      const clinicId = btn.getAttribute("data-clinic-id");
+      feedbackClinicId.value = clinicId;
+      feedbackModal.style.display = "flex";
+    });
+  });
+
+  // Close modal
+  closeButtons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      btn.closest(".modal").style.display = "none";
+    });
+  });
+  window.addEventListener("click", e => {
+    if (e.target === feedbackModal) feedbackModal.style.display = "none";
+  });
+
+  // Handle form submission
+  feedbackForm.addEventListener("submit", async e => {
+    e.preventDefault();
+    const formData = new FormData(feedbackForm);
+    
+    const res = await fetch("/submit_feedback", {
+      method: "POST",
+      body: formData
+    });
+    const data = await res.json();
+
+    alert(data.message);
+    if (data.success) {
+      feedbackModal.style.display = "none";
+      feedbackForm.reset();
+      location.reload();
+    }
+  });
+});
+</script>
+
+<!-- ======= FEEDBACK MODAL ======= -->
+<div id="feedbackModal" class="modal">
+  <div class="modal-content feedback-modal">
+    <span class="close">&times;</span>
+    <h2><i class='bx bx-message-dots'></i> Submit Feedback</h2>
+    <form id="feedbackForm">
+      <!-- ✅ Hidden Inputs -->
+      <input type="hidden" name="user_id" id="feedbackUserId" value="{{ session['user_id'] }}">
+      <input type="hidden" name="clinic_id" id="feedbackClinicId">
+      
+      <label for="rating">Rating:</label>
+      <div class="rating-stars">
+        <input type="radio" name="rating" id="star5" value="5"><label for="star5">★</label>
+        <input type="radio" name="rating" id="star4" value="4"><label for="star4">★</label>
+        <input type="radio" name="rating" id="star3" value="3"><label for="star3">★</label>
+        <input type="radio" name="rating" id="star2" value="2"><label for="star2">★</label>
+        <input type="radio" name="rating" id="star1" value="1"><label for="star1">★</label>
+      </div>
+
+      <div class="form-group">
+        <label for="comment">Comment:</label>
+        <textarea name="comment" id="comment" placeholder="Write your feedback..." required></textarea>
+      </div>
+
+      <button type="submit" class="btn-green full-width">Submit Feedback</button>
+    </form>
+  </div>
+</div>
+
+<!-- ======= MAP MODAL ======= -->
+<div id="mapModal" class="modal">
+  <div class="modal-content" style="max-width:800px; height:500px;">
+    <span class="close">&times;</span>
+    <iframe id="mapFrame" src="" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+  </div>
+</div>
+
+<!-- ======= JS for toggling symptom buttons & filtering ======= -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const toggleBtn = document.getElementById('toggleSymptoms');
+  const symptomContainer = document.getElementById('symptomContainer');
+  const clinicItems = document.querySelectorAll('.clinic-item');
+  const symptomButtons = document.querySelectorAll('.symptom-btn');
+  const resetBtn = document.getElementById('resetFilter');
+  const clinicSearch = document.getElementById('clinicSearch');
+
+  let selectedSpec = ""; // currently selected symptom/specialization
+
+  // Toggle visibility of symptom buttons
+  toggleBtn.addEventListener('click', () => {
+    symptomContainer.style.display = symptomContainer.style.display === 'none' ? 'flex' : 'none';
+    symptomContainer.style.flexWrap = 'wrap';
+    symptomContainer.style.gap = '10px';
+    symptomContainer.style.marginTop = '10px';
+  });
+
+  // Filter function
+  function filterClinics() {
+    const query = clinicSearch.value.trim().toLowerCase();
+
+    clinicItems.forEach(item => {
+      const name = item.querySelector('.clinic-basic-info h3').textContent.toLowerCase();
+      const spec = item.querySelector('.clinic-basic-info div:nth-child(3)').textContent.toLowerCase();
+      const address = item.querySelector('.clinic-basic-info div:nth-child(4)').textContent.toLowerCase();
+
+      const matchesSearch = name.includes(query) || spec.includes(query) || address.includes(query);
+      const matchesSpec = selectedSpec === "" || spec.includes(selectedSpec);
+
+      item.style.display = matchesSearch && matchesSpec ? 'flex' : 'none';
+    });
+  }
+
+  // Search bar input
+  clinicSearch.addEventListener('input', filterClinics);
+
+  // Symptom buttons
+  symptomButtons.forEach(btn => {
+    if (btn !== resetBtn) {
+      btn.addEventListener('click', () => {
+        selectedSpec = btn.getAttribute('data-spec').toLowerCase();
+        filterClinics();
+      });
+    }
+  });
+
+  // Reset filter button
+  resetBtn.addEventListener('click', () => {
+    selectedSpec = "";
+    clinicSearch.value = ""; // optional: reset search too
+    filterClinics();
+  });
+});
+</script>
+
+
+<style>
+  .symptom-buttons {
+  text-align: left; /* ensures children align left */
+  margin-bottom: 7px;
+}
+
+.symptom-section {
+  margin-top: 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  
+}
+
+#toggleSymptoms {
+  display: inline-block;   /* keeps width only as content */
+  margin-left: 0;          /* ensures it’s flush left */
+  padding: 10px 15px;
+  border-radius: 8px;
+  border: none;
+  background-color: #1abc9c;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+#toggleSymptoms:hover {
+  background-color: #16a085;
+}
+
+/* Container for symptom buttons */
+.buttons-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Individual symptom buttons */
+.symptom-btn {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #1abc9c;
+  background: #fff;
+  color: #1abc9c;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.symptom-btn:hover {
+  background: #1abc9c;
+  color: #fff;
+}
+
+/* Reset button style */
+.reset-btn {
+  border-color: #888;
+  color: #555;
+}
+
+.reset-btn:hover {
+  background: #888;
+  color: #fff;
+}
+
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const mapModal = document.getElementById("mapModal");
+  const mapFrame = document.getElementById("mapFrame");
+  const closeButtons = document.querySelectorAll(".modal .close");
+
+  // Handle "View on Map" clicks
+  document.querySelectorAll(".map-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const clinicName = btn.dataset.clinicName;
+      const city = "Virac"; // Always focus on Virac
+      const encodedName = encodeURIComponent(`${clinicName} ${city}`);
+      const googleMapUrl = `https://www.google.com/maps?q=${encodedName}&output=embed`;
+
+      mapFrame.src = googleMapUrl;
+      mapModal.style.display = "flex";
+    });
+  });
+
+  // Close modals
+  closeButtons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      btn.closest(".modal").style.display = "none";
+      mapFrame.src = "";
+    });
+  });
+
+  window.addEventListener("click", e => {
+    if (e.target === mapModal) {
+      mapModal.style.display = "none";
+      mapFrame.src = "";
+    }
+  });
+});
+</script>
+
+
+
+<!-- ======= BOOKING MODAL ======= -->
+<div id="bookingModal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h2><i class='bx bx-calendar-plus'></i> Book Appointment</h2>
+
+    <form id="bookingForm">
+      <input type="hidden" name="clinic_id" id="bookingClinicId">
+      <input type="hidden" name="user_id" value="{{ user.id }}">
+
+      <label for="appointment_date">Date:</label>
+      <input type="date" name="appointment_date" id="appointment_date" required>
+
+      <label for="appointment_time">Time:</label>
+      <input type="time" name="appointment_time" id="appointment_time" required>
+
+      <label for="patient_name">Patient Name:</label>
+      <input type="text" name="patient_name" id="patient_name" required>
+
+      <label for="patient_age">Age:</label>
+      <input type="number" name="patient_age" id="patient_age" required>
+
+      <div id="guardianWrapper" style="display:none;">
+        <label for="guardian">Guardian (if under 18):</label>
+        <input type="text" name="guardian" id="guardian">
+      </div>
+
+      <label for="contact_number">Contact Number:</label>
+      <input type="text" name="contact_number" id="contact_number" required placeholder="11-digit mobile number">
+
+      <div id="bookingMessage" style="margin:10px 0; color:red;"></div>
+
+      <button type="submit" class="btn-green">Confirm Booking</button>
+    </form>
+  </div>
+</div>
+
+<script>
+  // =======================
+  // FIND CLINIC MODAL LOGIC
+  // =======================
+  const btnFindClinics = document.getElementById('btnFindClinics');
+  const modal = document.getElementById('findClinicModal');
+  const spanClose = modal.querySelector('.close');
+
+  btnFindClinics.addEventListener('click', (e) => {
+    e.preventDefault();
+    modal.style.display = 'block';
+  });
+
+  spanClose.addEventListener('click', () => {
+    modal.style.display = 'none';
+  });
+
+  window.addEventListener('click', (e) => {
+    if (e.target === modal) modal.style.display = 'none';
+  });
+
+  // =====================
+  // LOCAL SEARCH FILTER
+  // =====================
+  const clinicSearch = document.getElementById('clinicSearch');
+
+  clinicSearch.addEventListener('input', () => {
+    const query = clinicSearch.value.trim().toLowerCase();
+    const clinicItems = document.querySelectorAll('.clinic-item');
+
+    clinicItems.forEach(item => {
+      const name = item.querySelector('.clinic-basic-info h3').textContent.toLowerCase();
+      const spec = item.querySelector('.clinic-basic-info div:nth-child(3)').textContent.toLowerCase();
+      const address = item.querySelector('.clinic-basic-info div:nth-child(4)').textContent.toLowerCase();
+
+      if (name.includes(query) || spec.includes(query) || address.includes(query)) {
+        item.style.display = 'flex';
+      } else {
+        item.style.display = 'none';
+      }
+    });
+  });
+
+  // =====================
+  // BOOKING MODAL LOGIC
+  // =====================
+  const bookingModal = document.getElementById('bookingModal');
+  const spanCloseBooking = bookingModal.querySelector('.close');
+  const bookingForm = document.getElementById('bookingForm');
+  const guardianWrapper = document.getElementById('guardianWrapper');
+  const bookingMessage = document.getElementById('bookingMessage');
+  const patientAge = document.getElementById('patient_age');
+
+  // Show/hide guardian field if patient under 18
+  patientAge.addEventListener('input', () => {
+    guardianWrapper.style.display = (parseInt(patientAge.value) < 18) ? 'block' : 'none';
+  });
+
+  // Open booking modal when clicking any Book Now button
+  document.querySelectorAll('.book-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      document.getElementById('bookingClinicId').value = btn.getAttribute('data-clinic-id');
+      bookingForm.reset();
+      guardianWrapper.style.display = 'none';
+      bookingMessage.textContent = '';
+      bookingModal.style.display = 'block';
+    });
+  });
+
+  // Close booking modal
+  spanCloseBooking.addEventListener('click', () => bookingModal.style.display = 'none');
+  window.addEventListener('click', (e) => { if(e.target === bookingModal) bookingModal.style.display = 'none'; });
+
+  // =====================
+  // BOOKING FORM SUBMIT
+  // =====================
+  bookingForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    bookingMessage.style.color = 'red';
+    bookingMessage.textContent = '';
+
+    const formData = new FormData(bookingForm);
+    const name = formData.get('patient_name').trim();
+    const age = parseInt(formData.get('patient_age'));
+    const guardian = formData.get('guardian').trim();
+    const contact = formData.get('contact_number').trim();
+    const date = formData.get('appointment_date');
+    const time = formData.get('appointment_time');
+
+    // Required fields check
+    if (!name || !age || (age < 18 && !guardian) || !contact || !date || !time) {
+      bookingMessage.textContent = 'All fields must be filled. Guardian required if under 18.';
+      return;
+    }
+
+    // Contact number validation
+    if (!/^\d{11}$/.test(contact)) {
+      bookingMessage.textContent = 'Mobile number must be exactly 11 digits.';
+      return;
+    }
+
+    // Time validation: 07:00 – 16:00
+    const [hour, minute] = time.split(':').map(Number);
+    if (hour < 7 || hour > 16) {
+      bookingMessage.textContent = 'Appointment time must be between 7:00 AM and 4:00 PM.';
+      return;
+    }
+
+    // Date validation: today + next 2 days only
+    const today = new Date();
+    today.setHours(0,0,0,0);
+    const selectedDate = new Date(date);
+    const maxDate = new Date();
+    maxDate.setDate(today.getDate() + 2);
+    if (selectedDate < today || selectedDate > maxDate) {
+      bookingMessage.textContent = 'Appointment date must be today or within the next 2 days.';
+      return;
+    }
+
+    // Submit form
+    try {
+      const res = await fetch('/appointments/book', { method: 'POST', body: formData });
+      const data = await res.json();
+
+      if(data.success) {
+        bookingMessage.style.color = 'green';
+        bookingMessage.textContent = data.message;
+        setTimeout(() => bookingModal.style.display = 'none', 1500);
+      } else {
+        bookingMessage.textContent = data.message;
+      }
+    } catch(err) {
+      bookingMessage.textContent = 'An error occurred. Please try again.';
+    }
+  });
+</script>
+
+<style>
+  #bookingModal .modal-content { max-width:500px; padding:20px; border-radius:10px; }
+  #bookingModal form { display:flex; flex-direction:column; gap:10px; }
+  #bookingModal input { padding:8px; border-radius:5px; border:1px solid #ccc; }
+  #feedbackModal textarea {
+  width:100%;
+  padding:10px;
+  border-radius:8px;
+  border:1px solid #ccc;
+}
+.feedback-box p {
+  text-align: left;  /* aligns user comments to the start */
+  margin: 0 0 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #eee;
+  line-height: 1.4;
+}
+
+
+</style>
+
+
+  <!-- ======= CLINIC SHOWCASE SECTION ======= -->
+  <section id="clinics" class="clinics">
+    <h2><i class='bx bx-building-house'></i> Featured Clinics in Virac</h2>
+    <div class="carousel-wrapper">
+      <button class="carousel-btn left">&lt;</button>
+      <div class="carousel-container">
+        <div class="clinic-grid">
+          {% for clinic in clinics %}
+          <div class="clinic-card">
+            <img src="{{ clinic.profile_image }}" alt="{{ clinic.clinic_name }}">
+            <h3>{{ clinic.clinic_name }}</h3>
+            <div class="clinic-info">
+              <p><span>Doctor:</span> {{ clinic.doctor_name }}</p>
+              <p><span>Specialization:</span> {{ clinic.specialization }}</p>
+              <p><span>Phone:</span> {{ clinic.phone_number }}</p>
+              <p><span>Email:</span> {{ clinic.email }}</p>
+              <p><span>Address:</span> {{ clinic.address }}</p>
+            </div>
+        <!-- Instead of <a href="#"> -->
+<button type="button" class="btn-green book-btn" data-clinic-id="{{ clinic.id }}">
+  <i class='bx bx-calendar-plus'></i> Book Now
+</button>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const bookingModal = document.getElementById('bookingModal');
+  const bookingForm = document.getElementById('bookingForm');
+  const bookingClinicId = document.getElementById('bookingClinicId');
+  const guardianWrapper = document.getElementById('guardianWrapper');
+  const bookingMessage = document.getElementById('bookingMessage');
+  const patientAge = document.getElementById('patient_age');
+  const spanCloseBooking = bookingModal.querySelector('.close');
+
+  // Show/hide guardian if under 18
+  patientAge.addEventListener('input', () => {
+    guardianWrapper.style.display = (parseInt(patientAge.value) < 18) ? 'block' : 'none';
+  });
+
+  // Open modal
+  document.querySelectorAll('.book-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      bookingClinicId.value = btn.getAttribute('data-clinic-id');
+      bookingForm.reset();
+      guardianWrapper.style.display = 'none';
+      bookingMessage.textContent = '';
+      bookingModal.style.display = 'block';
+    });
+  });
+
+  // Close modal
+  spanCloseBooking.addEventListener('click', () => bookingModal.style.display = 'none');
+  window.addEventListener('click', (e) => { if(e.target === bookingModal) bookingModal.style.display = 'none'; });
+});
+</script>
+
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      <button class="carousel-btn right">&gt;</button>
+    </div>
+  </section>
+
+  <!-- ======= SERVICES SECTION ======= -->
+  <section id="services" class="services">
+    <h2><i class='bx bx-heart'></i> Our Services</h2>
+    <div class="service-grid">
+      <div class="service-card">
+        <i class='bx bx-shield-plus'></i>
+        <h3>Verified Clinics</h3>
+        <p>All clinics listed are verified and trusted in Virac.</p>
+      </div>
+      <div class="service-card">
+        <i class='bx bx-time-five'></i>
+        <h3>Book Anytime</h3>
+        <p>24/7 access to booking appointments online.</p>
+      </div>
+      <div class="service-card">
+        <i class='bx bx-user-circle'></i>
+        <h3>Trusted Doctors</h3>
+        <p>Get quality care from highly skilled professionals.</p>
+      </div>
+      <div class="service-card">
+        <i class='bx bx-bulb'></i>
+        <h3>Smart Recommendations</h3>
+        <p>Instantly find clinics that match your needs.</p>
+      </div>
+    </div>
+  </section>
+
+ <!-- ======= FOOTER ======= -->
+  <footer id="contact">
+    <div class="footer-content">
+      <div class="footer-about">
+        <h3>About EasyCheckUp</h3>
+        <p>EasyCheckUp helps residents in Virac find reliable and trusted clinics easily. Our system recommends the best healthcare providers near you.</p>
+      </div>
+      <div class="footer-contact">
+        <h3>Contact Info</h3>
+        <p><i class='bx bx-map'></i> Virac, Catanduanes<br>
+           <i class='bx bx-phone'></i> 09991800405<br>
+           <i class='bx bx-envelope'></i> easycheckup2@gmail.com</p>
+      </div>
+      <div class="footer-social">
+  <h3>Follow Us</h3>
+  <p>
+    <a href="https://www.facebook.com/share/1BJczQ8PKi/" target="_blank">
+      <i class='bx bxl-facebook'></i> Facebook
+    </a> |
+    <a href="https://www.instagram.com/easycheckup2?igsh=ZTRyYTJzeGg2c3pj" target="_blank">
+      <i class='bx bxl-instagram'></i> Instagram
+    </a> |
+    <a href="https://www.tiktok.com/@easycheckup7?_t=ZS-90mBzLV5SFE&_r=1" target="_blank">
+      <i class='bx bxl-tiktok'></i> TikTok
+    </a>
+  </p>
+</div>
+
+    <div class="footer-bottom">
+      <p>© 2025 EasyCheckUp. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  
+  <script>
+ // ===== FEEDBACK MODAL =====
+const feedbackModal = document.getElementById('feedbackModal');
+const feedbackForm = document.getElementById('feedbackForm');
+const closeFeedback = feedbackModal.querySelector('.close');
+
+// Open modal
+document.querySelectorAll('.feedback-btn').forEach(btn => {
+  btn.addEventListener('click', e => {
+    e.preventDefault();
+    const clinicId = btn.getAttribute('data-clinic-id');
+    document.getElementById('feedbackClinicId').value = clinicId;
+    feedbackModal.style.display = 'block';
+  });
+});
+
+// Close modal
+closeFeedback.addEventListener('click', () => feedbackModal.style.display = 'none');
+window.addEventListener('click', e => {
+  if (e.target === feedbackModal) feedbackModal.style.display = 'none';
+});
+
+// Submit feedback form
+feedbackForm.addEventListener('submit', async e => {
+  e.preventDefault();
+  const formData = new FormData(feedbackForm);
+  const res = await fetch('/feedback/submit', { method: 'POST', body: formData });
+  const data = await res.json();
+  alert(data.message);
+  if (data.success) feedbackModal.style.display = 'none';
+});
+
+</script>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,818 @@
+/* ===== BASE ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+body {
+  color: #333;
+  background: #fff;
+  overflow-x: hidden;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  background: #ffffff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 5%;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+.logo {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #00b894;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.logo span {
+  color: #0a1f44;
+}
+.navbar ul {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.navbar ul li {
+  margin-left: 1.5rem;
+}
+.navbar ul li a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+  transition: 0.3s;
+}
+.navbar ul li a:hover {
+  color: #00b894;
+}
+
+/* ===== LOGIN BUTTONS ===== */
+.login-buttons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn-login {
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.btn-login.user {
+  background: #00b894;
+  color: #fff;
+}
+.btn-login.user:hover {
+  background: #01936e;
+  transform: translateY(-2px);
+}
+.btn-login.clinic {
+  background: transparent;
+  border: 2px solid #00b894;
+  color: #00b894;
+}
+.btn-login.clinic:hover {
+  background: #00b894;
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* ===== HERO ===== */
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #fff;
+  padding: 4rem 5%;
+  height: 100vh;
+  background: url('../img/1.jpg') center/cover no-repeat;
+  overflow: hidden;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 1;
+}
+.hero-img {
+  width: 500px;
+  height: 600px;
+  position: relative;
+  overflow: hidden;
+  z-index: 2;
+}
+.hero-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  top: 0; left: 0;
+  transition: opacity 1s ease-in-out, transform 1s ease-in-out;
+}
+.hero-img img.fade {
+  opacity: 0;
+  transform: scale(1.05);
+}
+.hero-text {
+  position: relative;
+  z-index: 2;
+  max-width: 50%;
+}
+.hero-text h1 {
+  font-size: 2.8rem;
+  margin-bottom: 1rem;
+  line-height: 1.2;
+}
+.hero-text p {
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+  color: #e2e2e2;
+}
+.hero-buttons a {
+  margin-right: 1rem;
+  margin-bottom: 29px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.btn-green {
+  background: #00b894;
+  padding: 12px 28px;
+  border-radius: 6px;
+  color: #fff;
+  font-weight: 500;
+  transition: 0.3s;
+}
+.btn-green:hover {
+  background: #01936e;
+}
+.btn-outline {
+  border: 2px solid #00b894;
+  padding: 10px 26px;
+  border-radius: 6px;
+  color: #00b894;
+  transition: 0.3s;
+}
+.btn-outline:hover {
+  background: #00b894;
+  color: #fff;
+}
+
+/* ===== SERVICES ===== */
+.services {
+  text-align: center;
+  padding: 5rem 8%;
+  background: linear-gradient(180deg, #f8f9fa 0%, #eef3f7 100%);
+}
+.services h2 {
+  color: #0a1f44;
+  font-size: 2.4rem;
+  font-weight: 700;
+  margin-bottom: 2.5rem;
+  position: relative;
+}
+.services h2::after {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 3px;
+  background: #00b894;
+  margin: 10px auto 0;
+  border-radius: 2px;
+}
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  justify-items: center;
+}
+.service-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  padding: 2rem 1.5rem;
+  max-width: 300px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+.service-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 6px;
+  background: #00b894;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+.service-card:hover::before {
+  transform: scaleX(1);
+}
+.service-card:hover {
+  transform: translateY(-8px);
+}
+.service-card i {
+  font-size: 3rem;
+  color: #00b894;
+  margin-bottom: 1rem;
+}
+.service-card h3 {
+  font-size: 1.2rem;
+  color: #0a1f44;
+  margin-bottom: 0.5rem;
+}
+.service-card p {
+  color: #555;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* ===== CLINIC CARDS ===== */
+.clinics {
+  background: #f9fafc;
+  padding: 4rem 5%;
+  text-align: center;
+}
+
+.clinics h2 {
+  color: #0a1f44;
+  margin-bottom: 2rem;
+  font-size: 2rem;
+}
+
+/* Carousel container */
+.carousel-container {
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 1rem;
+  margin: 0 -5%; /* optional: extend full width */
+}
+
+/* Horizontal clinic grid */
+.clinic-grid {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.clinic-card {
+  flex: 0 0 300px; /* width of each card */
+  scroll-snap-align: start;
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  transition: transform 0.3s;
+}
+
+.clinic-card:hover {
+  transform: translateY(-5px);
+}
+
+.clinic-card img {
+  width: 100%;
+  border-radius: 10px;
+  height: 180px;
+  object-fit: cover;
+  margin-bottom: 1rem;
+}
+
+.clinic-card h3 {
+  color: #00b894;
+  margin-bottom: 0.5rem;
+}
+
+/* Clinic info inside card */
+.clinic-card .clinic-info {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin-bottom: 0.8rem;
+}
+
+.clinic-card .clinic-info p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.clinic-card .clinic-info p span {
+  font-weight: 600;
+  color: #0a1f44;
+}
+
+.clinic-card .btn-green {
+  font-size: 0.9rem;
+  padding: 10px 20px;
+}
+
+/* Optional: hide scrollbar on desktop */
+.carousel-wrapper {
+  position: relative;
+}
+
+/* ===== Carousel Wrapper ===== */
+.carousel-wrapper {
+  position: relative;
+  padding: 1rem 0;
+}
+
+/* ===== Scrollable Container ===== */
+.carousel-container {
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 10px;
+  scroll-snap-type: x mandatory; /* snap to cards */
+}
+
+.carousel-container::-webkit-scrollbar {
+  display: none; /* hide scrollbar */
+}
+
+/* ===== Clinic Cards ===== */
+.clinic-card {
+  flex: 0 0 280px; /* fixed card width */
+  background: #fff;
+  border-radius: 15px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  scroll-snap-align: start;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.clinic-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.clinic-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+}
+
+.clinic-card h3 {
+  color: #00b894;
+  font-size: 1.2rem;
+  margin: 0.75rem 1rem 0.5rem;
+}
+
+.clinic-card .clinic-info {
+  padding: 0 1rem;
+  font-size: 0.85rem;
+  color: #555;
+}
+
+.clinic-card .clinic-info p {
+  margin: 0.3rem 0;
+}
+
+.clinic-card .clinic-info p span {
+  font-weight: 600;
+  color: #0a1f44;
+}
+
+.clinic-card .btn-green {
+  display: block;
+  margin: 1rem auto;
+  font-size: 0.9rem;
+  padding: 10px 20px;
+  border-radius: 25px;
+  background: #00b894;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.clinic-card .btn-green:hover {
+  background: #019f7a;
+  transform: scale(1.05);
+}
+
+/* ===== Carousel Arrows ===== */
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 184, 148, 0.9);
+  color: #fff;
+  border: none;
+  padding: 0.6rem 1rem;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 10;
+  font-size: 1.2rem;
+  transition: background 0.3s ease, transform 0.2s ease;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.carousel-btn:hover {
+  background: #019f7a;
+  transform: scale(1.5);
+}
+
+.carousel-btn.left {
+  left: -20px;
+}
+
+.carousel-btn.right {
+  right: -20px;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 1024px) {
+  .clinic-card {
+    flex: 0 0 240px;
+  }
+}
+
+@media (max-width: 768px) {
+  .clinic-card {
+    flex: 0 0 220px;
+  }
+
+  .carousel-btn {
+    display: none; /* hide arrows on small mobile, rely on swipe */
+  }
+}
+
+
+
+/* ===== MODAL ===== */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 999;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(10, 31, 68, 0.75);
+  backdrop-filter: blur(5px);
+  justify-content: center;
+  align-items: center;
+}
+.modal-content {
+  background: #fff;
+  border-radius: 10px;
+  padding: 2rem;
+  text-align: center;
+  width: 90%;
+  max-width: 400px;
+  box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+  position: relative;
+}
+.modal-content h2 {
+  color: #0a1f44;
+  margin-bottom: 1rem;
+}
+.modal-content p {
+  color: #555;
+  margin-bottom: 1.5rem;
+}
+.modal-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+.modal .close {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 1.5rem;
+  color: #999;
+  cursor: pointer;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  background: #0a1f44;
+  color: #fff;
+  padding: 4rem 5% 2rem;
+  font-size: 0.95rem;
+}
+
+.footer-content {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2.5rem;
+  margin-bottom: 2rem;
+}
+
+.footer-about,
+.footer-contact,
+.footer-social {
+  flex: 1 1 300px;
+  min-width: 280px;
+}
+
+.footer-content h3 {
+  font-size: 1.3rem;
+  color: #00b894;
+  margin-bottom: 1rem;
+  position: relative;
+  font-weight: 600;
+}
+
+.footer-content h3::after {
+  content: "";
+  display: block;
+  width: 50px;
+  height: 3px;
+  background: #00b894;
+  margin-top: 8px;
+  border-radius: 2px;
+}
+
+.footer-about p,
+.footer-contact p,
+.footer-social p {
+  color: #dcdcdc;
+  line-height: 1.7;
+  font-size: 0.95rem;
+}
+
+
+.footer-contact p i {
+  color: #00b894;
+  margin-right: 10px;
+  font-size: 1.1rem;
+}
+
+.footer-social p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-social i {
+  color: #00b894;
+  font-size: 1.4rem;
+  margin-right: 5px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.footer-social i:hover {
+  color: #fff;
+  transform: translateY(-3px);
+}
+
+.footer-bottom {
+  width: 100%;           /* ensure full width */
+  text-align: center;    /* center the text */
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  padding-top: 1.2rem;
+  color: #bbb;
+  font-size: 0.9rem;
+}
+
+/* Hamburger toggle hidden on desktop */
+.menu-toggle {
+  display: none;
+  font-size: 2rem;
+  cursor: pointer;
+}
+
+/* Mobile/iPad styles */
+@media screen and (max-width: 1024px) {
+  #navMenu {
+    display: none;
+    position: absolute;
+    top: 70px; /* navbar height */
+    right: 0;
+    flex-direction: column;
+    background: #fff;
+    width: 220px;
+    padding: 1rem;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+    border-radius: 5px;
+    z-index: 999;
+  }
+
+  #navMenu.show {
+    display: flex;
+  }
+
+  #navMenu li {
+    margin: 1rem 0;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+
+
+  #navMenu {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    background: #ffffff;
+    padding: 1rem 0;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  }
+
+  #navMenu.show {
+    display: flex;
+  }
+
+  .navbar ul li {
+    margin: 0.8rem 0;
+  }
+
+  .login-buttons {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8rem;
+  }
+}
+
+/* ===== RESPONSIVE FOOTER ===== */
+@media (max-width: 768px) {
+  .footer-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 2rem;
+  }
+
+  .footer-content h3::after {
+    margin: 8px auto 0;
+  }
+
+  .footer-social p {
+    justify-content: center;
+  }
+}
+/* ===== GLOBAL RESPONSIVE FIXES ===== */
+
+/* Large tablets and smaller laptops */
+@media (max-width: 1024px) {
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    height: auto;
+    padding: 3rem 5%;
+  }
+
+  .hero-text {
+    max-width: 100%;
+    margin-bottom: 2rem;
+  }
+
+  .hero-img {
+    width: 400px;
+    height: auto;
+    margin: 0 auto;
+  }
+
+  .hero-buttons {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .navbar ul {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+/* Tablets and medium devices */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .navbar ul {
+    margin-top: 1rem;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .login-buttons {
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+  }
+
+  .hero {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    height: auto;
+  }
+
+  .hero-text h1 {
+    font-size: 2.2rem;
+  }
+
+  .hero-text p {
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .hero-buttons a {
+    width: 100%;
+    max-width: 300px;
+    justify-content: center;
+  }
+
+  .hero-img {
+    width: 320px;
+    height: auto;
+    margin-top: 2rem;
+  }
+
+  .service-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .services h2 {
+    font-size: 2rem;
+  }
+}
+
+/* Small phones and compact screens */
+@media (max-width: 480px) {
+  .navbar ul {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .btn-login,
+  .btn-green,
+  .btn-outline {
+    width: 100%;
+    max-width: 320px;
+    justify-content: center;
+  }
+
+  .hero {
+    padding: 2.5rem 1.5rem;
+  }
+
+  .hero-text h1 {
+    font-size: 1.8rem;
+  }
+
+  .hero-text p {
+    font-size: 0.95rem;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .service-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .service-card {
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 2rem;
+  }
+
+  .footer-social p {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}
