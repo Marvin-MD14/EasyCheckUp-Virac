@@ -7,6 +7,29 @@
   <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
   <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: url('{{ url_for("static", filename="img/back.png") }}') no-repeat center center/cover;
+      font-family: 'Poppins', sans-serif;
+      position: relative;
+      overflow: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: inherit;
+      filter: blur(10px);
+      transform: scale(1.1);
+      z-index: 0;
+    }
+
     .auth-card {
       background: linear-gradient(145deg, #ffffff, #e0f7f4);
       padding: 35px 25px;
@@ -15,6 +38,9 @@
       text-align: center;
       transition: 0.3s ease, box-shadow 0.3s ease;
       position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 400px;
     }
 
     .auth-card:hover {
@@ -22,7 +48,6 @@
       box-shadow: 0 10px 30px rgba(0,0,0,0.2);
     }
 
-    /* Back button */
     .back-btn {
       position: absolute;
       top: 15px;
@@ -116,9 +141,36 @@
       text-decoration: underline;
     }
 
+    /* Flash Messages Styling */
+    .flash-container {
+      margin-bottom: 20px;
+    }
+    .flash-msg {
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+    .flash-success {
+      background-color: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+    .flash-danger {
+      background-color: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+    .flash-warning {
+      background-color: #fff3cd;
+      color: #856404;
+      border: 1px solid #ffeeba;
+    }
+
     @media (max-width: 500px) {
       .auth-card {
         padding: 25px 15px;
+        margin: 0 15px;
       }
       .auth-card h2 {
         font-size: 20px;
@@ -142,7 +194,21 @@
   <div class="auth-container">
     <div class="auth-card">
       <button class="back-btn" onclick="history.back()"><i class='bx bx-arrow-back'></i></button>
+      
       <h2><i class='bx bx-user-circle'></i> User Login</h2>
+
+      <div class="flash-container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <div class="flash-msg flash-{{ category }}">
+                {{ message }}
+              </div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+      </div>
+
       <form action="/user/login" method="POST">
         <div class="input-group">
           <i class='bx bx-user lock-icon'></i>
@@ -163,7 +229,7 @@
   </div>
 
   <script>
-    // Toggle password visibility
+    // Toggle Password Visibility
     document.querySelectorAll(".toggle-password").forEach(icon => {
       icon.addEventListener("click", () => {
         const input = icon.previousElementSibling;

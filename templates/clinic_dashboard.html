@@ -11,12 +11,46 @@ body{background:#ffffff;display:flex;justify-content:center;align-items:center;m
 .dashboard{width:100%;height:700px;background:#E0E5FF;display:flex;overflow:hidden;position:relative;}
 .sidebar{width:80px;background:#310303;display:flex;flex-direction:column;align-items:center;padding:20px 0;gap:25px;position:relative;justify-content:flex-start;}
 .sidebar button{background:none;border:none;font-size:20px;cursor:pointer;position:relative;transition:all 0.2s;}
-/* Remove background change, use a vertical line for active */
+
 .sidebar button.active {
-    background-color: transparent; /* keep button background normal */
-    color: #fff;                   /* optional, highlight icon color */
-    border-left: 2px solid #ffffff; /* vertical line on the left */
-    border-radius: 0;              /* no rounding */
+    background-color: transparent; 
+    color: #fff;                   
+    border-left: 2px solid #ffffff; 
+    border-radius: 0;              
+}
+/* === Time Settings === */
+.time-row {
+  display: flex;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.time-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.time-group label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #444;
+  margin-bottom: 6px;
+}
+
+.time-group input[type="time"] {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  font-size: 14px;
+  background: #fff;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.time-group input[type="time"]:focus {
+  border-color: #6C63FF;
+  outline: none;
 }
 
 .sidebar button::after{content:attr(data-tooltip);position:absolute;left:80px;top:50%;transform:translateY(-50%);background:#333;color:#fff;padding:5px 10px;border-radius:6px;font-size:13px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity 0.2s ease,left 0.2s ease;}
@@ -28,7 +62,7 @@ body{background:#ffffff;display:flex;justify-content:center;align-items:center;m
 }
 
 .settings {
-    position: relative; /* dropdown will be relative to this */
+    position: relative; 
 }
 
 .settings button {
@@ -45,10 +79,10 @@ body{background:#ffffff;display:flex;justify-content:center;align-items:center;m
 }
 
 .settings .dropdown {
-    display: none;          /* hidden by default */
-    position: absolute;     /* relative to .settings */
-    top: -120%;              /* just below the button */
-    left: 440%;              /* center it horizontally */
+    display: none;         
+    position: absolute;     
+    top: -120%;             
+    left: 440%;             
     transform: translateX(-50%);
     background: #310303;
     border-radius: 10px;
@@ -76,24 +110,24 @@ body{background:#ffffff;display:flex;justify-content:center;align-items:center;m
     flex-direction: column;
     gap: 20px;
     overflow-y: auto;
-    min-height: 500px; /* ensure main area doesn't collapse */
+    min-height: 500px; 
 }
 
 .panel {
     display: none;
     flex-direction: column;
-    min-height: 400px; /* keeps panel height even if empty */
+    min-height: 400px; 
 }
 
 .panel.active {
-    display: flex; /* flex to fill main properly */
+    display: flex; 
 }
 
 .header{display:flex;align-items:center;justify-content:space-between;}
 .header-left {
-    display: flex;           /* horizontal layout */
-    align-items: center;     /* vertically center image and text */
-    gap: 15px;               /* space between image and text */
+    display: flex;           
+    align-items: center;     
+    gap: 15px;               
 }
 
 .header-left h1{font-size:22px;font-weight:700;}
@@ -105,7 +139,7 @@ body{background:#ffffff;display:flex;justify-content:center;align-items:center;m
 }
 .header-right{display:flex;align-items:center;gap:20px;}
 .header-image img {
-    width: 120px;             /* smaller profile image */
+    width: 120px;             
     height: 110px;
     border-radius: 50%;
     object-fit: cover;
@@ -140,20 +174,20 @@ body{background:#ffffff;display:flex;justify-content:center;align-items:center;m
 .info-item input{flex:1;border:none;outline:none;background:transparent;font-size:15px;}
 .edit-btn{border:none;background:transparent;cursor:pointer;font-size:16px;}
 .save-btn{background:#6C63FF;color:#fff;border:none;padding:10px 18px;border-radius:10px;cursor:pointer;font-weight:600;}
-/* ===== BASE STYLES ===== */
+
 body {
     font-family: 'Inter', sans-serif;
     margin: 0;
     background: #f4f6fc;
 }
 
-/* ===== DASHBOARD LAYOUT ===== */
+
 .dashboard {
     flex-direction: row;
     height: 100vh;
 }
 
-/* Sidebar */
+
 .sidebar {
     width: 80px;
     flex-shrink: 0;
@@ -162,7 +196,7 @@ body {
     font-size: 22px;
 }
 
-/* Main content */
+
 .main {
     flex: 1;
     padding: 20px 30px;
@@ -172,7 +206,7 @@ body {
     overflow-y: auto;
 }
 
-/* Header */
+
 .header {
     flex-wrap: wrap;
     justify-content: space-between;
@@ -191,24 +225,23 @@ body {
     height: 100px;
 }
 
-/* Stats Cards */
+
 .stats-cards {
     display: flex;
     gap: 20px;
     flex-wrap: wrap;
 }
 .card {
-    flex: 1 1 220px; /* shrink for smaller screens */
+    flex: 1 1 220px; 
 }
 
-/* Feature Cards */
 .feature-cards {
     display: grid;
     gap: 20px;
     grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
 }
 
-/* Panels */
+
 .panel {
     flex-direction: column;
 }
@@ -220,13 +253,12 @@ body {
 }
 
 
-/* ===== RESPONSIVE MEDIA QUERIES ===== */
 
-/* Tablets / iPad */
+
 @media (max-width: 1024px) {
     .dashboard {
         flex-direction: column;
-        height: auto;
+        height: 100vh;
     }
     .sidebar {
         width: 100%;
@@ -238,7 +270,7 @@ body {
     }
     .sidebar button::after,
     .settings button::after {
-        display: none; /* hide tooltips on small screens */
+        display: none; 
     }
     .header-left {
         flex-direction: column;
@@ -249,10 +281,10 @@ body {
     }
 }
 
-/* Mobile phones */
+
 @media (max-width: 768px) {
     .feature-cards {
-        grid-template-columns: 1fr; /* one card per row */
+        grid-template-columns: 1fr; 
     }
     .header-image img {
         width: 80px;
@@ -273,14 +305,14 @@ body {
         width: 100%;
     }
     .settings {
-    position: relative; /* parent relative */
+    position: relative; 
 }
 
 .settings .dropdown {
-    display: none;          /* hidden by default */
-    position: absolute;     /* relative to .settings */
-    top: 100%;              /* directly below the button */
-    left: 50%;              /* center horizontally */
+    display: none;         
+    position: absolute;     
+    top: 100%;              
+    left: 50%;             
     transform: translateX(-50%);
     background: #310303;
     border-radius: 10px;
@@ -300,7 +332,7 @@ body {
     background: #4e0808;
     border-radius: 10px;
 }
-/* Make modal scrollable if content is too tall */
+
 .modal {
     display: none;
     position: fixed;
@@ -312,13 +344,13 @@ body {
     background: rgba(0,0,0,0.5);
     justify-content: center;
     align-items: center;
-    overflow-y: auto; /* allow scrolling */
-    padding: 20px; /* add some space around modal on small screens */
+    overflow-y: auto; 
+    padding: 20px; 
 }
 
 .modal-content {
-    max-height: 70vh; /* don't exceed viewport height */
-    overflow-y: auto; /* scroll if content overflows */
+    max-height: 70vh; 
+    overflow-y: auto; 
     width: 430px;
     padding: 30px;
 }
@@ -341,11 +373,12 @@ body {
         padding: 6px 12px;
         font-size: 13px;
     }
+    
 }
 
 
 
-/* Extra small mobile */
+
 @media (max-width: 480px) {
     .main {
         padding: 15px;
@@ -357,14 +390,14 @@ body {
         font-size: 18px;
     }
     .settings {
-    position: relative; /* parent relative */
+    position: relative;
 }
 
 .settings .dropdown {
-    display: none;          /* hidden by default */
-    position: absolute;     /* relative to .settings */
-    top: 100%;              /* directly below the button */
-    left: 50%;              /* center horizontally */
+    display: none;          
+    position: absolute;     
+    top: 100%;              
+    left: 50%;             
     transform: translateX(-50%);
     background: #310303;
     border-radius: 10px;
@@ -384,7 +417,7 @@ body {
     background: #4e0808;
     border-radius: 10px;
 }
-/* Make modal scrollable if content is too tall */
+
 .modal {
     display: none;
     position: fixed;
@@ -396,13 +429,13 @@ body {
     background: rgba(0,0,0,0.5);
     justify-content: center;
     align-items: center;
-    overflow-y: auto; /* allow scrolling */
-    padding: 20px; /* add some space around modal on small screens */
+    overflow-y: auto;
+    padding: 20px; 
 }
 
 .modal-content {
-    max-height: 70vh; /* don't exceed viewport height */
-    overflow-y: auto; /* scroll if content overflows */
+    max-height: 70vh; 
+    overflow-y: auto;
     width: 420px;
     padding: 30px;
 }
@@ -428,7 +461,7 @@ body {
 
     
 }
-/* Base table styling */
+
 table {
     width: 100%;
     border-collapse: collapse;
@@ -441,13 +474,13 @@ table th, table td {
     text-align: center;
 }
 
-/* Panel padding */
+
 .panel {
     padding: 15px;
     margin-bottom: 20px;
 }
 
-/* Cards for stats */
+
 .stats-cards {
     display: flex;
     gap: 15px;
@@ -462,15 +495,15 @@ table th, table td {
     border-radius: 8px;
 }
 
-/* Responsive for tablets and mobile */
+
 @media screen and (max-width: 1024px) {
-    /* Shrink table font size */
+    
     table th, table td {
         padding: 6px;
         font-size: 14px;
     }
 
-    /* Stack stats cards vertically */
+  
     .stats-cards {
         flex-direction: column;
         gap: 10px;
@@ -484,7 +517,7 @@ table th, table td {
     }
 
     table thead {
-        display: none; /* hide headers on mobile */
+        display: none; 
     }
 
     table tr {
@@ -497,7 +530,7 @@ table th, table td {
 
     table td {
         display: flex;
-        justify-content: flex-start; /* align label & value at start */
+        justify-content: flex-start; 
         padding: 8px 0;
         border: none;
         border-bottom: 1px solid #eee;
@@ -507,8 +540,8 @@ table th, table td {
         content: attr(data-label);
         font-weight: bold;
         margin-right: 10px;
-        width: 120px; /* optional fixed width for labels */
-        text-align: left; /* <-- ensure label is at start/left */
+        width: 120px;
+        text-align: left; 
     }
 
     table td:last-child {
@@ -560,8 +593,7 @@ table th, table td {
 
 
 
-    <!-- Panels -->
-   <!-- Dashboard Stats & Feature Cards -->
+  
 <div class="panel active" id="sectionDashboard">
   <div class="stats-cards">
     <div class="card"><h2>Patients Today</h2><p id="todayCount">{{ today_count }}</p></div>
@@ -576,7 +608,7 @@ table th, table td {
     <div class="feature-card" data-target="feedback"><span>💬</span><h3>Feedback</h3><p>Check patient feedback</p></div>
   </div>
 </div>
-<!-- Panels -->
+
 <div class="panel" id="sectionAppointments">
   <h3>📅 Pending Appointment Requests</h3>
 
@@ -593,283 +625,336 @@ table th, table td {
           <th style="border: 1px solid #ddd; padding: 8px; text-align: center;">Actions</th>
         </tr>
       </thead>
-      <tbody>
+      <tbody id="pendingTbody">
         {% for app in pending_appointments %}
-        <tr>
-  <td data-label="Patient">{{ app.patient_name }}</td>
-  <td data-label="Age">{{ app.patient_age }}</td>
-  <td data-label="Guardian">{{ app.guardian }}</td>
-  <td data-label="Contact">{{ app.contact_number }}</td>
-  <td data-label="Date">{{ app.appointment_date }}</td>
-  <td data-label="Time">{{ app.appointment_time | datetimeformat }}</td>
-  <td data-label="Actions">
-    <div style="display:flex; justify-content:flex-start; gap:10px;">
-      <button onclick="updateStatus({{ app.id }}, 'Accepted')" style="background-color:#4CAF50;color:white;border:none;padding:5px 10px;cursor:pointer;">
-        Accept
-      </button>
-      <button onclick="updateStatus({{ app.id }}, 'Declined')" style="background-color:#f44336;color:white;border:none;padding:5px 10px;cursor:pointer;">
-        Decline
-      </button>
-    </div>
-  </td>
-</tr>
-
+        <tr id="pending-{{ app.id }}">
+          <td data-label="Patient">{{ app.patient_name }}</td>
+          <td data-label="Age">{{ app.patient_age }}</td>
+          <td data-label="Guardian">{{ app.guardian }}</td>
+          <td data-label="Contact">{{ app.contact_number }}</td>
+          <td data-label="Date">{{ app.appointment_date }}</td>
+          <td data-label="Time">{{ app.appointment_time | datetimeformat }}</td>
+          <td data-label="Actions">
+            <div style="display:flex; justify-content:flex-start; gap:10px;">
+              <button onclick="updateStatus({{ app.id }}, 'Accepted')" style="background-color:#4CAF50;color:white;border:none;padding:5px 10px;cursor:pointer;">
+                Accept
+              </button>
+              <button onclick="updateStatus({{ app.id }}, 'Declined')" style="background-color:#f44336;color:white;border:none;padding:5px 10px;cursor:pointer;">
+                Decline
+              </button>
+            </div>
+          </td>
+        </tr>
         {% endfor %}
       </tbody>
     </table>
   {% else %}
-    <p style="text-align: center;">No pending appointments.</p>
+    <p id="noPending" style="text-align: center;">No pending appointments.</p>
   {% endif %}
 </div>
 
-
 <script>
+
 async function updateStatus(appointmentId, status) {
-    try {
-        const res = await fetch("/appointments/update_status", {
-            method: "POST",
-            headers: {"Content-Type": "application/json"},
-            body: JSON.stringify({appointment_id: appointmentId, status: status})
-        });
+  try {
+    
+    const clickedButton = document.activeElement;
+    const row = clickedButton.closest("tr");
 
-        const result = await res.json();
+   
+    const res = await fetch("/appointments/update_status", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ appointment_id: appointmentId, status: status })
+    });
 
-        if(result.success){
-            alert(result.message);
+    const result = await res.json();
 
-            // Save the panel we are on so we can return to it after reload
-            const currentPanel = document.querySelector(".panel.active")?.id || "sectionDashboard";
-            localStorage.setItem("activePanel", currentPanel);
+    if (result.success) {
+      alert(result.message);
 
-            // Reload the page to reflect changes
-            location.reload();
+     
+      if (row) row.remove();
 
-        } else {
-            alert("Error: " + (result.message || "Unknown"));
+     
+      const pendingTbody = document.getElementById("pendingTbody");
+      const noPending = document.getElementById("noPending");
+      if (pendingTbody && pendingTbody.children.length === 0 && noPending) {
+        noPending.style.display = "block";
+      }
+
+     
+      if (status === "Accepted" && result.appointment) {
+        const app = result.appointment;
+        const tbody = document.querySelector("#sectionAccepted tbody");
+        if (tbody) {
+          
+          const noAccepted = document.getElementById("noAccepted");
+          if (noAccepted) noAccepted.style.display = "none";
+
+          tbody.insertAdjacentHTML("beforeend", `
+            <tr id="accepted-${app.id}">
+              <td>${app.patient_name}</td>
+              <td>${app.patient_age}</td>
+              <td>${app.guardian || ""}</td>
+              <td>${app.contact_number || ""}</td>
+              <td>${app.appointment_date}</td>
+              <td>${app.appointment_time}</td>
+              <td>
+                <button onclick="markDone(${app.id})"
+                        style="background-color:#6C63FF;color:white;border:none;padding:5px 10px;cursor:pointer;">
+                  Done
+                </button>
+              </td>
+            </tr>
+          `);
         }
-    } catch(err){
-        alert("Request failed: " + err);
+      }
+
+      
+      if (status === "Declined" && result.appointment) {
+        const app = result.appointment;
+        const tbody = document.querySelector("#sectionDeclined tbody");
+        if (tbody) {
+          
+          const noDeclined = document.getElementById("noDeclined");
+          if (noDeclined) noDeclined.style.display = "none";
+
+          tbody.insertAdjacentHTML("beforeend", `
+            <tr id="declined-${app.id}">
+              <td>${app.patient_name}</td>
+              <td>${app.patient_age}</td>
+              <td>${app.guardian || ""}</td>
+              <td>${app.contact_number || ""}</td>
+              <td>${app.appointment_date}</td>
+              <td>${app.appointment_time}</td>
+              <td>
+                <button onclick="deleteAppointment(${app.id})"
+                        style="background-color:#f44336;color:white;border:none;padding:5px 10px;cursor:pointer;">
+                  Delete
+                </button>
+              </td>
+            </tr>
+          `);
+        }
+      }
+
+    } else {
+      alert("Error: " + (result.message || "Unknown"));
     }
+  } catch (err) {
+    alert("Request failed: " + err);
+  }
 }
 
-// On page load, restore the last active panel
-window.addEventListener("DOMContentLoaded", () => {
-    const activePanelId = localStorage.getItem("activePanel");
-    if(activePanelId && document.getElementById(activePanelId)){
-        Object.values(sections).forEach(s => s.classList.remove("active"));
-        document.getElementById(activePanelId).classList.add("active");
 
-        // Update sidebar active button
-        document.querySelectorAll(".sidebar button").forEach(btn => btn.classList.remove("active"));
-        const btn = document.getElementById("btn" + activePanelId.replace("section", ""));
-        if(btn) btn.classList.add("active");
+async function markDone(appointmentId) {
+  try {
+    const res = await fetch("/appointments/mark_done", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ appointment_id: appointmentId })
+    });
 
-        localStorage.removeItem("activePanel"); // clean up
+    const result = await res.json();
+
+    if (result.success) {
+      alert(result.message);
+
+      
+      const row = document.getElementById(`accepted-${appointmentId}`);
+      if (row) row.remove();
+
+      
+      const acceptedTbody = document.querySelector("#sectionAccepted tbody");
+      const noAccepted = document.getElementById("noAccepted");
+      if (acceptedTbody && acceptedTbody.children.length === 0 && noAccepted) {
+        noAccepted.style.display = "block";
+      }
+
+      if (result.appointment) {
+        const app = result.appointment;
+        const tbody = document.querySelector("#sectionRecords tbody");
+        if (tbody) {
+          
+          const noCompleted = document.getElementById("noCompleted");
+          if (noCompleted) noCompleted.style.display = "none";
+
+          tbody.insertAdjacentHTML("beforeend", `
+            <tr id="done-${app.id}">
+              <td>${app.patient_name}</td>
+              <td>${app.patient_age}</td>
+              <td>${app.guardian || ""}</td>
+              <td>${app.contact_number}</td>
+              <td>${app.appointment_date}</td>
+              <td>${app.appointment_time}</td>
+            </tr>
+          `);
+        }
+      }
+
+    } else {
+      alert("Error: " + (result.message || "Unknown"));
     }
-});
+
+  } catch (err) {
+    alert("Request failed: " + err);
+  }
+}
+
+
+async function deleteAppointment(appointmentId) {
+  if (!confirm("Are you sure you want to delete this appointment?")) return;
+
+  try {
+    const res = await fetch("/appointments/delete", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ appointment_id: appointmentId })
+    });
+
+    const result = await res.json();
+
+    if (result.success) {
+      alert(result.message);
+      const row = document.getElementById(`declined-${appointmentId}`);
+      if (row) row.remove();
+
+      
+      const declinedTbody = document.querySelector("#sectionDeclined tbody");
+      const noDeclined = document.getElementById("noDeclined");
+      if (declinedTbody && declinedTbody.children.length === 0 && noDeclined) {
+        noDeclined.style.display = "block";
+      }
+    } else {
+      alert("Error: " + (result.message || "Unknown"));
+    }
+  } catch (err) {
+    alert("Request failed: " + err);
+  }
+}
 </script>
+
 
 
 <div class="panel" id="sectionAccepted">
   <h3>✅ Accepted Appointments</h3>
-  {% if accepted_appointments %}
-    <table style="width: 100%; border-collapse: collapse; margin-top: 10px; text-align: center;">
-      <thead>
-        <tr style="background-color: #f2f2f2;">
-          <th style="border: 1px solid #ddd; padding: 8px; text-align: center;">Patient</th>
-          <th style="border: 1px solid #ddd; padding: 8px; text-align: center;">Age</th>
-          <th style="border: 1px solid #ddd; padding: 8px; text-align: center;">Guardian</th>
-          <th style="border: 1px solid #ddd; padding: 8px; text-align: center;">Contact</th>
-          <th style="border: 1px solid #ddd; padding: 8px; text-align: center;">Date</th>
-          <th style="border: 1px solid #ddd; padding: 8px; text-align: center;">Time</th>
-          <th style="border: 1px solid #ddd; padding: 8px; text-align: center;">Actions</th>
-        </tr>
-      </thead>
-      <tbody>
-        {% for app in accepted_appointments %}
-         <tr id="accepted-{{ app.id }}">
-    <td data-label="Patient">{{ app.patient_name }}</td>
-    <td data-label="Age">{{ app.patient_age }}</td>
-    <td data-label="Guardian">{{ app.guardian }}</td>
-    <td data-label="Contact">{{ app.contact_number }}</td>
-    <td data-label="Date">{{ app.appointment_date }}</td>
-    <td data-label="Time">{{ app.appointment_time | datetimeformat }}</td>
-    <td data-label="Actions">
-        <button onclick="markDone({{ app.id }})" 
-                style="background-color:#6C63FF;color:white;border:none;padding:5px 10px;cursor:pointer;">
+  <table style="width:100%; border-collapse:collapse; text-align:center;">
+    <thead>
+      <tr style="background-color:#f2f2f2;">
+        <th>Patient</th>
+        <th>Age</th>
+        <th>Guardian</th>
+        <th>Contact</th>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for app in accepted_appointments %}
+      <tr id="accepted-{{ app.id }}">
+        <td>{{ app.patient_name }}</td>
+        <td>{{ app.patient_age }}</td>
+        <td>{{ app.guardian }}</td>
+        <td>{{ app.contact_number }}</td>
+        <td>{{ app.appointment_date }}</td>
+        <td>{{ app.appointment_time | datetimeformat }}</td>
+        <td>
+          <button onclick="markDone({{ app.id }})"
+                  style="background-color:#6C63FF;color:white;border:none;padding:5px 10px;cursor:pointer;">
             Done
-        </button>
-    </td>
-</tr>
+          </button>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
 
-        {% endfor %}
-      </tbody>
-    </table>
-  {% else %}
-    <p style="text-align: center;">No accepted appointments.</p>
-  {% endif %}
+  
+  <p id="noAccepted" style="text-align:center; {% if accepted_appointments %}display:none;{% endif %}">
+    No accepted appointments yet.
+  </p>
 </div>
-
-<script>
-async function markDone(appointmentId) {
-    try {
-        const res = await fetch("/appointments/mark_done", {
-            method: "POST",
-            headers: {"Content-Type": "application/json"},
-            body: JSON.stringify({appointment_id: appointmentId})
-        });
-
-        const result = await res.json();
-
-        if(result.success){
-            alert(result.message);
-
-            // Remove row from Accepted panel
-            const row = document.getElementById(`accepted-${appointmentId}`);
-            if(row) row.remove();
-
-            // Add to Completed/Records panel
-            const panel = document.getElementById("sectionRecords");
-            if(panel && result.appointment){
-                const app = result.appointment;
-                const div = document.createElement("div");
-                div.classList.add("info-item");
-                div.innerHTML = `
-                    <label>${app.patient_name} (${app.patient_age} yrs)</label>
-                    <span>${app.appointment_date} ${app.appointment_time}</span>
-                `;
-                panel.appendChild(div);
-            }
-
-            // Add notification dynamically (same as Accept)
-            if(result.notification){
-                showNotification(result.notification);
-            }
-
-        } else {
-            alert("Error: " + (result.message || "Unknown"));
-        }
-    } catch(err){
-        alert("Request failed: " + err);
-    }
-}
-
-// Example function to display notifications dynamically
-function showNotification(message){
-    const notifContainer = document.getElementById("notifContainer");
-    if(notifContainer){
-        const notif = document.createElement("div");
-        notif.className = "notif-item";
-        notif.innerText = message;
-        notifContainer.prepend(notif); // newest on top
-    }
-}
-</script>
 
 <div class="panel" id="sectionDeclined">
   <h3>❌ Declined Appointments</h3>
-  {% if declined_appointments %}
-    <table style="width: 100%; border-collapse: collapse; margin-top: 10px; text-align: center;">
-      <thead>
-        <tr style="background-color: #f2f2f2;">
-          <th style="border: 1px solid #ddd; padding: 8px; text-align: center;">Patient</th>
-          <th style="border: 1px solid #ddd; padding: 8px; text-align: center;">Age</th>
-          <th style="border: 1px solid #ddd; padding: 8px; text-align: center;">Guardian</th>
-          <th style="border: 1px solid #ddd; padding: 8px; text-align: center;">Contact</th>
-          <th style="border: 1px solid #ddd; padding: 8px; text-align: center;">Date</th>
-          <th style="border: 1px solid #ddd; padding: 8px; text-align: center;">Time</th>
-          <th style="border: 1px solid #ddd; padding: 8px; text-align: center;">Actions</th>
-        </tr>
-      </thead>
-      <tbody>
-        {% for app in declined_appointments %}
-          <tr id="declined-{{ app.id }}">
-    <td data-label="Patient">{{ app.patient_name }}</td>
-    <td data-label="Age">{{ app.patient_age }}</td>
-    <td data-label="Guardian">{{ app.guardian }}</td>
-    <td data-label="Contact">{{ app.contact_number }}</td>
-    <td data-label="Date">{{ app.appointment_date }}</td>
-    <td data-label="Time">{{ app.appointment_time | datetimeformat }}</td>
-    <td data-label="Actions">
-        <button onclick="deleteAppointment({{ app.id }})" 
-                style="background-color:#f44336;color:white;border:none;padding:5px 10px;cursor:pointer;">
+  <table style="width:100%; border-collapse:collapse; text-align:center;">
+    <thead>
+      <tr style="background-color:#f2f2f2;">
+        <th>Patient</th>
+        <th>Age</th>
+        <th>Guardian</th>
+        <th>Contact</th>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for app in declined_appointments %}
+      <tr id="declined-{{ app.id }}">
+        <td>{{ app.patient_name }}</td>
+        <td>{{ app.patient_age }}</td>
+        <td>{{ app.guardian }}</td>
+        <td>{{ app.contact_number }}</td>
+        <td>{{ app.appointment_date }}</td>
+        <td>{{ app.appointment_time | datetimeformat }}</td>
+        <td>
+          <button onclick="deleteAppointment({{ app.id }})"
+                  style="background-color:#f44336;color:white;border:none;padding:5px 10px;cursor:pointer;">
             Delete
-        </button>
-    </td>
-</tr>
+          </button>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
 
-        {% endfor %}
-      </tbody>
-    </table>
-  {% else %}
-    <p style="text-align: center;">No declined appointments.</p>
-  {% endif %}
+ 
+  <p id="noDeclined" style="text-align:center; {% if declined_appointments %}display:none;{% endif %}">
+    No declined appointments yet.
+  </p>
 </div>
-
-<script>
-async function deleteAppointment(appointmentId) {
-    if(!confirm("Are you sure you want to delete this appointment?")) return;
-
-    try {
-        const res = await fetch("/appointments/delete", {
-            method: "POST",
-            headers: {"Content-Type": "application/json"},
-            body: JSON.stringify({appointment_id: appointmentId})
-        });
-
-        const result = await res.json();
-
-        if(result.success){
-            alert(result.message);
-            // Remove the deleted row from the table
-            const row = document.getElementById("declined-" + appointmentId);
-            if(row) row.remove();
-        } else {
-            alert("Error: " + (result.message || "Unknown"));
-        }
-    } catch(err){
-        alert("Request failed: " + err);
-    }
-}
-</script>
 
 <div class="panel" id="sectionRecords">
   <h3>📖 Completed Appointments</h3>
-  {% if done_appointments %}
-    <table style="width: 100%; border-collapse: collapse; margin-top: 10px; text-align: center;">
-      <thead>
-        <tr style="background-color: #f2f2f2;">
-          <th style="border: 1px solid #ddd; padding: 8px; text-align: center;">Patient</th>
-          <th style="border: 1px solid #ddd; padding: 8px; text-align: center;">Age</th>
-          <th style="border: 1px solid #ddd; padding: 8px; text-align: center;">Guardian</th>
-          <th style="border: 1px solid #ddd; padding: 8px; text-align: center;">Contact</th>
-          <th style="border: 1px solid #ddd; padding: 8px; text-align: center;">Date</th>
-          <th style="border: 1px solid #ddd; padding: 8px; text-align: center;">Time</th>
-        </tr>
-      </thead>
-      <tbody>
-        {% for app in done_appointments %}
-          <tr id="done-{{ app.id }}">
-    <td data-label="Patient">{{ app.patient_name }}</td>
-    <td data-label="Age">{{ app.patient_age }}</td>
-    <td data-label="Guardian">{{ app.guardian }}</td>
-    <td data-label="Contact">{{ app.contact_number }}</td>
-    <td data-label="Date">{{ app.appointment_date }}</td>
-    <td data-label="Time">{{ app.appointment_time | datetimeformat }}</td>
-</tr>
+  <table style="width:100%; border-collapse:collapse; text-align:center;">
+    <thead>
+      <tr style="background-color:#f2f2f2;">
+        <th>Patient</th>
+        <th>Age</th>
+        <th>Guardian</th>
+        <th>Contact</th>
+        <th>Date</th>
+        <th>Time</th>
+      </tr>
+    </thead>
+    <tbody id="recordsTbody">
+      {% for app in done_appointments %}
+      <tr id="done-{{ app.id }}">
+        <td>{{ app.patient_name }}</td>
+        <td>{{ app.patient_age }}</td>
+        <td>{{ app.guardian }}</td>
+        <td>{{ app.contact_number }}</td>
+        <td>{{ app.appointment_date }}</td>
+        <td>{{ app.appointment_time | datetimeformat }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
 
-        {% endfor %}
-      </tbody>
-    </table>
-  {% else %}
-    <p>No completed appointments yet.</p>
-  {% endif %}
+ 
+  <p id="noCompleted" style="text-align:center; {% if done_appointments %}display:none;{% endif %}">
+    No completed appointments yet.
+  </p>
 </div>
+
 <div class="panel" id="sectionFeedback">
   <h3>💬 Patient Feedback</h3>
 
   {% if feedback_list %}
-    <!-- Overall Feedback Summary -->
+    
     <div style="margin-bottom: 10px; font-weight: bold;">
       Average Rating: {{ average_rating if average_rating else 0 }} / 5 ⭐ &nbsp; | &nbsp;
       Total Feedbacks: {{ feedback_count }}
@@ -910,11 +995,11 @@ async function deleteAppointment(appointmentId) {
 
 <style>
   td[data-label="Rating"] {
-    color: #FFD700; /* Gold stars */
+    color: #FFD700; 
     font-size: 16px;
   }
 
-  /* Mobile / iPad responsive table */
+  
   @media screen and (max-width: 768px) {
     table, thead, tbody, th, td, tr {
       display: block;
@@ -922,7 +1007,7 @@ async function deleteAppointment(appointmentId) {
     }
 
     thead tr {
-      display: none; /* hide header */
+      display: none; 
     }
 
     tr {
@@ -950,7 +1035,7 @@ async function deleteAppointment(appointmentId) {
 
 
 
-<!-- PROFILE MODAL -->
+
 <div id="profileModal" class="modal">
   <div class="modal-content">
     <span class="close">&times;</span>
@@ -989,9 +1074,36 @@ async function deleteAppointment(appointmentId) {
     <option value="Ophthalmology" {% if specialization == 'Ophthalmology' %}selected{% endif %}>Ophthalmology</option>
     <option value="ENT" {% if specialization == 'ENT' %}selected{% endif %}>ENT</option>
     <option value="Pediatrics" {% if specialization == 'Pediatrics' %}selected{% endif %}>Pediatrics</option>
+    <option value="General Practitioner" {% if specialization == 'General Practitioner' %}selected{% endif %}>
+    General Practitioner
+  </option>
+
+  <option value="General Physician" {% if specialization == 'General Physician' %}selected{% endif %}>
+    General Physician
+  </option>
+
+  <option value="Internal Medicine - Adult Disease" {% if specialization == 'Internal Medicine - Adult Disease' %}selected{% endif %}>
+    Internal Medicine - Adult Disease
+  </option>
+
+  <option value="OB-Gyne" {% if specialization == 'OB-Gyne' %}selected{% endif %}>
+    OB-Gyne
+  </option>
   </select>
   
 </div>
+<div class="time-row">
+  <div class="time-group">
+    <label for="startTime">Clinic Start Time</label>
+    <input type="time" id="startTime" name="start_time" value="{{ clinic.start_time }}">
+  </div>
+
+  <div class="time-group">
+    <label for="endTime">Clinic End Time</label>
+    <input type="time" id="endTime" name="end_time" value="{{ clinic.end_time }}">
+  </div>
+</div>
+
 
     </div>
     <div style="text-align:right; margin-top:20px;">
@@ -1002,8 +1114,6 @@ async function deleteAppointment(appointmentId) {
 
 
 <script>
-
-// ------------------ Sidebar Navigation ------------------
 const sections = {
   dashboard: document.getElementById("sectionDashboard"),
   appointments: document.getElementById("sectionAppointments"),
@@ -1017,30 +1127,25 @@ function showSection(name){
   Object.values(sections).forEach(s => s.classList.remove("active"));
   if(sections[name]) sections[name].classList.add("active");
 
-  // Update sidebar active button
   document.querySelectorAll(".sidebar button").forEach(btn => btn.classList.remove("active"));
   const btn = document.getElementById("btn"+name.charAt(0).toUpperCase()+name.slice(1));
   if(btn) btn.classList.add("active");
 }
 
-// Sidebar buttons click
 ["Dashboard","Appointments","Accepted","Declined","Records","Feedback"].forEach(btn => {
   const el = document.getElementById("btn"+btn);
   if(el) el.onclick = () => showSection(btn.toLowerCase());
 });
 
-// Feature cards click
 document.querySelectorAll(".feature-card").forEach(c => {
   c.addEventListener("click", () => showSection(c.getAttribute("data-target")));
 });
 
-// ------------------ Settings Dropdown ------------------
 const settingsBtn = document.getElementById("settingsBtn");
 const settingsMenu = document.getElementById("settingsMenu");
 settingsBtn.onclick = ()=>settingsMenu.style.display = settingsMenu.style.display==="block"?"none":"block";
 window.addEventListener("click",(e)=>{if(!settingsBtn.contains(e.target) && !settingsMenu.contains(e.target)) settingsMenu.style.display="none";});
 
-// ------------------ Profile Modal ------------------
 const modal = document.getElementById("profileModal");
 const profilePic = document.getElementById("profilePic");
 const closeBtn = modal.querySelector(".close");
@@ -1054,7 +1159,6 @@ document.getElementById("editProfile")?.addEventListener("click",()=>modal.style
 closeBtn.onclick = ()=>modal.style.display="none";
 window.addEventListener("click",(e)=>{if(e.target==modal) modal.style.display="none";});
 
-// image upload
 imgPreview.onclick = ()=>imgUpload.click();
 imgUpload.onchange = (e)=>{
   const file = e.target.files[0];
@@ -1065,7 +1169,6 @@ imgUpload.onchange = (e)=>{
   }
 };
 
-// enable editing
 editBtns.forEach(btn=>{
   btn.addEventListener("click",()=>{
     const input = btn.previousElementSibling;
@@ -1077,9 +1180,15 @@ editBtns.forEach(btn=>{
 // ------------------ Save Profile ------------------
 saveBtn.onclick = async ()=>{
   const inputs = modal.querySelectorAll("input");
-  const specialization = modal.querySelector("#specializationInput").value;
+  const specialization = modal.querySelector("#specializationInput")?.value || "";
 
-  const formData = new FormData(); // <-- create the FormData object
+  // Correct IDs for the time inputs
+  const startInput = modal.querySelector("#startTime");
+  const endInput = modal.querySelector("#endTime");
+  const startTime = startInput ? startInput.value : "09:00";
+  const endTime = endInput ? endInput.value : "17:00";
+
+  const formData = new FormData();
 
   formData.append("clinic_name", inputs[0].value);
   formData.append("clinic_email", inputs[1].value);
@@ -1087,6 +1196,8 @@ saveBtn.onclick = async ()=>{
   formData.append("address", inputs[3].value);
   formData.append("doctor_name", inputs[4].value);
   formData.append("specialization", specialization);
+  formData.append("start_time", startTime);
+  formData.append("end_time", endTime);
 
   if(imgUpload.files[0]) formData.append("profile_image", imgUpload.files[0]);
 
@@ -1107,22 +1218,21 @@ saveBtn.onclick = async ()=>{
   }catch(err){alert("Request failed: "+err);}
 };
 
-
-
 </script>
+
 <script>
   const logoutBtn = document.getElementById("logoutBtn");
 
   logoutBtn.addEventListener("click", (e) => {
-      e.preventDefault(); // prevent default link
+      e.preventDefault(); 
 
       const confirmed = confirm("Are you sure you want to logout?");
       if (confirmed) {
-          // Clear all stored data
+         
           localStorage.clear();
           sessionStorage.clear();
 
-          // Redirect to index.html
+          
           window.location.href = "/";  
 
       }

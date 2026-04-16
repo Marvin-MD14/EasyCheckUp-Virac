@@ -1,4 +1,4 @@
-/* ===== BASE ===== */
+
 * {
   margin: 0;
   padding: 0;
@@ -11,7 +11,7 @@ body {
   overflow-x: hidden;
 }
 
-/* ===== NAVBAR ===== */
+
 .navbar {
   background: #ffffff;
   display: flex;
@@ -50,7 +50,7 @@ body {
   color: #00b894;
 }
 
-/* ===== LOGIN BUTTONS ===== */
+
 .login-buttons {
   display: flex;
   gap: 10px;
@@ -87,7 +87,7 @@ body {
   transform: translateY(-2px);
 }
 
-/* ===== HERO ===== */
+
 .hero {
   position: relative;
   display: flex;
@@ -172,7 +172,7 @@ body {
   color: #fff;
 }
 
-/* ===== SERVICES ===== */
+
 .services {
   text-align: center;
   padding: 5rem 8%;
@@ -243,7 +243,7 @@ body {
   line-height: 1.5;
 }
 
-/* ===== CLINIC CARDS ===== */
+
 .clinics {
   background: #f9fafc;
   padding: 4rem 5%;
@@ -256,22 +256,22 @@ body {
   font-size: 2rem;
 }
 
-/* Carousel container */
+
 .carousel-container {
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   padding-bottom: 1rem;
-  margin: 0 -5%; /* optional: extend full width */
+  margin: 0 -5%;
 }
 
-/* Horizontal clinic grid */
+
 .clinic-grid {
   display: flex;
   gap: 1.5rem;
 }
 
 .clinic-card {
-  flex: 0 0 300px; /* width of each card */
+  flex: 0 0 300px; 
   scroll-snap-align: start;
   background: #fff;
   border-radius: 12px;
@@ -297,7 +297,7 @@ body {
   margin-bottom: 0.5rem;
 }
 
-/* Clinic info inside card */
+
 .clinic-card .clinic-info {
   text-align: left;
   display: flex;
@@ -322,18 +322,17 @@ body {
   padding: 10px 20px;
 }
 
-/* Optional: hide scrollbar on desktop */
+
 .carousel-wrapper {
   position: relative;
 }
 
-/* ===== Carousel Wrapper ===== */
+
 .carousel-wrapper {
   position: relative;
   padding: 1rem 0;
 }
 
-/* ===== Scrollable Container ===== */
 .carousel-container {
   display: flex;
   gap: 1.5rem;
@@ -341,16 +340,16 @@ body {
   scroll-behavior: smooth;
   -webkit-overflow-scrolling: touch;
   padding-bottom: 10px;
-  scroll-snap-type: x mandatory; /* snap to cards */
+  scroll-snap-type: x mandatory; 
 }
 
 .carousel-container::-webkit-scrollbar {
-  display: none; /* hide scrollbar */
+  display: none; 
 }
 
-/* ===== Clinic Cards ===== */
+
 .clinic-card {
-  flex: 0 0 280px; /* fixed card width */
+  flex: 0 0 280px;
   background: #fff;
   border-radius: 15px;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
@@ -410,7 +409,7 @@ body {
   transform: scale(1.05);
 }
 
-/* ===== Carousel Arrows ===== */
+
 .carousel-btn {
   position: absolute;
   top: 50%;
@@ -440,7 +439,7 @@ body {
   right: -20px;
 }
 
-/* ===== Responsive ===== */
+
 @media (max-width: 1024px) {
   .clinic-card {
     flex: 0 0 240px;
@@ -453,13 +452,13 @@ body {
   }
 
   .carousel-btn {
-    display: none; /* hide arrows on small mobile, rely on swipe */
+    display: none; 
   }
 }
 
 
 
-/* ===== MODAL ===== */
+
 .modal {
   display: none;
   position: fixed;
@@ -504,7 +503,7 @@ body {
   cursor: pointer;
 }
 
-/* ===== FOOTER ===== */
+
 footer {
   background: #0a1f44;
   color: #fff;
@@ -581,27 +580,27 @@ footer {
 }
 
 .footer-bottom {
-  width: 100%;           /* ensure full width */
-  text-align: center;    /* center the text */
+  width: 100%;           
+  text-align: center;    
   border-top: 1px solid rgba(255, 255, 255, 0.2);
   padding-top: 1.2rem;
   color: #bbb;
   font-size: 0.9rem;
 }
 
-/* Hamburger toggle hidden on desktop */
+
 .menu-toggle {
   display: none;
   font-size: 2rem;
   cursor: pointer;
 }
 
-/* Mobile/iPad styles */
+
 @media screen and (max-width: 1024px) {
   #navMenu {
     display: none;
     position: absolute;
-    top: 70px; /* navbar height */
+    top: 70px; 
     right: 0;
     flex-direction: column;
     background: #fff;
@@ -651,7 +650,7 @@ footer {
   }
 }
 
-/* ===== RESPONSIVE FOOTER ===== */
+
 @media (max-width: 768px) {
   .footer-content {
     flex-direction: column;
@@ -667,9 +666,7 @@ footer {
     justify-content: center;
   }
 }
-/* ===== GLOBAL RESPONSIVE FIXES ===== */
 
-/* Large tablets and smaller laptops */
 @media (max-width: 1024px) {
   .hero {
     flex-direction: column;
@@ -700,7 +697,7 @@ footer {
   }
 }
 
-/* Tablets and medium devices */
+
 @media (max-width: 768px) {
   .navbar {
     flex-direction: column;
@@ -763,7 +760,7 @@ footer {
   }
 }
 
-/* Small phones and compact screens */
+
 @media (max-width: 480px) {
   .navbar ul {
     flex-direction: column;

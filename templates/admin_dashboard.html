@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard</title>
+<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+:root {
+  --bg:#f3f7f9; --card:#fff; --accent:#007b5e; --accent-dark:#005a46;
+  --danger:#ef4444; --success:#16a34a; --shadow:0 4px 20px rgba(0,0,0,.12);
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font-family:"Inter",sans-serif; background:var(--bg); color:#111; transition:0.3s; }
+
+/* Header */
+header { display:flex; justify-content:space-between; align-items:center; padding:16px 24px; background:linear-gradient(90deg,#fff,#ecfffa); box-shadow:var(--shadow); position:fixed; width:100%; top:0; z-index:10; }
+header h1 { font-size:22px; color:var(--accent); display:flex; align-items:center; gap:8px; }
+header .hamburger { display:none; font-size:28px; cursor:pointer; color:var(--accent); }
+.settings { position:relative; }
+.settings button { background:var(--accent); color:#fff; padding:8px 14px; border:none; border-radius:8px; cursor:pointer; display:flex; align-items:center; gap:6px; }
+.settings button:hover { background:var(--accent-dark); }
+.settings-dropdown { display:none; position:absolute; right:0; top:40px; background:#fff; border-radius:8px; box-shadow:var(--shadow); min-width:160px; overflow:hidden; z-index:20; }
+.settings-dropdown a { display:block; padding:10px 14px; color:#111; text-decoration:none; }
+.settings-dropdown a:hover { background:var(--accent); color:#fff; }
+.settings.active .settings-dropdown { display:block; }
+
+/* Sidebar */
+.sidebar { position:fixed; top:64px; left:0; width:220px; height:100%; background:#fff; box-shadow:var(--shadow); padding-top:20px; display:flex; flex-direction:column; gap:10px; transition:0.3s; z-index:9; }
+.sidebar a { display:flex; align-items:center; gap:10px; padding:12px 20px; color:#333; text-decoration:none; border-radius:8px; font-weight:500; cursor:pointer; }
+.sidebar a.active, .sidebar a:hover { background:var(--accent); color:#fff; }
+
+/* Main Content */
+.main { margin-left:240px; padding:90px 24px 24px 24px; transition:0.3s; }
+
+/* Tabs */
+.tab-content { display:none; }
+.tab-content.active { display:block; }
+
+/* Stats Cards */
+.stats-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:16px; margin-bottom:20px; }
+.stat-card { padding:20px; background:var(--card); border-radius:16px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:10px; text-align:center; }
+.stat-card i { font-size:28px; color:var(--accent); }
+.stat-card .number { font-size:22px; font-weight:700; color:var(--accent); }
+.stat-card .label { font-size:13px; color:#555; }
+
+/* Cards */
+.card { background:var(--card); padding:20px; border-radius:16px; box-shadow:var(--shadow); margin-bottom:20px; }
+.card-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:10px; }
+.card-header h3 { display:flex; align-items:center; gap:6px; color:var(--accent); font-size:18px; }
+.search-input { padding:8px 12px; border-radius:10px; border:1px solid #ccc; font-size:14px; outline:none; }
+.search-input:focus { border-color:var(--accent); }
+
+/* Tables */
+.table-container { max-height:400px; overflow-y:auto; border:1px solid #eee; border-radius:12px; }
+table { width:100%; border-collapse:collapse; font-size:14px; }
+th,td { padding:10px 8px; text-align:left; border-bottom:1px solid #f0f0f0; }
+th { font-weight:700; color:#333; background:#fafafa; position:sticky; top:0; z-index:1; }
+tr:hover td { background:#f9fdfb; }
+.small { font-size:13px; color:#666; }
+.delete-btn { background:var(--danger); color:#fff; padding:6px 12px; border-radius:10px; border:none; cursor:pointer; }
+.delete-btn:hover { background:#dc2626; }
+
+/* Toast */
+#toast { position:fixed; bottom:30px; right:30px; background:#fff; color:#111; padding:12px 18px; border-radius:12px; box-shadow:0 6px 20px rgba(0,0,0,.15); display:none; font-weight:500; z-index:99999; }
+#toast.success { border-left:5px solid var(--success); }
+#toast.error { border-left:5px solid var(--danger); }
+
+/* Modal */
+#confirmModal { display:none; position:fixed; inset:0; background:rgba(0,0,0,.45); align-items:center; justify-content:center; z-index:9999; }
+#confirmBox { background:#fff; padding:24px; border-radius:12px; min-width:320px; box-shadow:0 6px 20px rgba(0,0,0,.25); text-align:center; }
+#confirmText { margin:8px 0 18px; font-weight:600; color:#333; }
+#confirmActions { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+#confirmCancel { padding:8px 14px; border-radius:8px; border:1px solid #ddd; background:#fff; cursor:pointer; }
+#confirmOk { padding:8px 14px; border-radius:8px; border:none; background:var(--danger); color:#fff; cursor:pointer; }
+
+/* Mobile */
+@media(max-width:900px){
+  header .hamburger { display:block; }
+  .sidebar { left:-260px; }
+  .sidebar.show { left:0; }
+  .main { margin-left:0; padding:90px 16px 24px 16px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div style="display:flex; align-items:center; gap:16px;">
+    <i class='bx bx-menu hamburger' onclick="toggleSidebar()"></i>
+    <h1><i class='bx bx-bar-chart-alt-2'></i> Admin Dashboard</h1>
+  </div>
+  <div class="settings" onclick="this.classList.toggle('active')">
+    <button><i class='bx bx-user-circle'></i> Admin <i class='bx bx-chevron-down'></i></button>
+    <div class="settings-dropdown">
+      <a href="{{ url_for('admin_logout') }}">Logout</a>
+    </div>
+  </div>
+</header>
+
+<div class="sidebar" id="sidebar">
+  <a class="active" data-tab="dashboard"><i class='bx bx-home'></i> Dashboard</a>
+  <a data-tab="users"><i class='bx bx-user'></i> Users</a>
+  <a data-tab="clinics"><i class='bx bx-clinic'></i> Clinics</a>
+  <a data-tab="reports"><i class='bx bx-file'></i> Reports</a>
+</div>
+
+<div class="main">
+  <!-- Dashboard Stats -->
+  <div id="dashboard" class="tab-content active">
+    <div class="stats-grid">
+      <div class="stat-card"><i class='bx bx-user'></i><div class="number">{{ users|length }}</div><div class="label">Total Users</div></div>
+      <div class="stat-card"><i class='bx bx-clinic'></i><div class="number">{{ clinics|length }}</div><div class="label">Total Clinics</div></div>
+    </div>
+    <div class="card"><h3><i class='bx bx-user'></i> Users Overview</h3><canvas id="usersChart"></canvas></div>
+    <div class="card"><h3><i class='bx bx-clinic'></i> Clinics Overview</h3><canvas id="clinicsChart"></canvas></div>
+  </div>
+
+  <!-- Users Table -->
+  <div id="users" class="tab-content">
+    <div class="card">
+      <div class="card-header">
+        <h3><i class='bx bx-user'></i> Users</h3>
+        <input type="text" id="searchUsers" class="search-input" placeholder="Search user...">
+      </div>
+      {% if users and users|length > 0 %}
+      <div class="table-container">
+        <table id="usersTable">
+          <thead><tr><th>#</th><th>Name</th><th>Email</th><th>Action</th></tr></thead>
+          <tbody>
+          {% for u in users %}
+            <tr data-user-id="{{ u.id }}">
+              <td>{{ loop.index }}</td>
+              <td>{{ u.name }}</td>
+              <td class="small">{{ u.email }}</td>
+              <td><button class="delete-btn" data-user-id="{{ u.id }}">Delete</button></td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}<div class="empty">No users found.</div>{% endif %}
+    </div>
+  </div>
+
+  <!-- Clinics Table -->
+  <div id="clinics" class="tab-content">
+    <div class="card">
+      <div class="card-header">
+        <h3><i class='bx bx-clinic'></i> Clinics</h3>
+        <input type="text" id="searchClinics" class="search-input" placeholder="Search clinic...">
+      </div>
+      {% if clinics and clinics|length > 0 %}
+      <div class="table-container">
+        <table id="clinicsTable">
+          <thead><tr><th>#</th><th>Name</th><th>Email</th><th>Phone</th><th>Address</th><th>Action</th></tr></thead>
+          <tbody>
+          {% for c in clinics %}
+            <tr data-clinic-id="{{ c.id }}">
+              <td>{{ loop.index }}</td>
+              <td>{{ c.clinic_name }}</td>
+              <td class="small">{{ c.email }}</td>
+              <td class="small">{{ c.phone_number }}</td>
+              <td class="small">{{ c.address }}</td>
+              <td><button class="delete-btn" data-clinic-id="{{ c.id }}">Delete</button></td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}<div class="empty">No clinics found.</div>{% endif %}
+    </div>
+  </div>
+
+  <!-- Reports Tab -->
+  <div id="reports" class="tab-content">
+    <div class="stats-grid">
+      <div class="stat-card"><i class='bx bx-time'></i>
+        <div class="number">{{ status_counts['Pending'] if 'Pending' in status_counts else 0 }}</div>
+        <div class="label">Pending</div>
+      </div>
+      <div class="stat-card"><i class='bx bx-check-circle'></i>
+        <div class="number">{{ status_counts['Done'] if 'Done' in status_counts else 0 }}</div>
+        <div class="label">Done</div>
+      </div>
+      <div class="stat-card"><i class='bx bx-x-circle'></i>
+        <div class="number">{{ status_counts['Declined'] if 'Declined' in status_counts else 0 }}</div>
+        <div class="label">Declined</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3><i class='bx bx-pie-chart-alt-2'></i> Appointment Status Overview</h3>
+      <canvas id="appointmentsChart"></canvas>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h3><i class='bx bx-list-ul'></i> All Appointments</h3>
+        <input type="text" id="searchAppointments" class="search-input" placeholder="Search appointment...">
+      </div>
+      {% if appointments and appointments|length > 0 %}
+      <div class="table-container">
+        <table id="appointmentsTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Patient</th>
+              <th>Clinic</th>
+              <th>Date</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for a in appointments %}
+            <tr>
+              <td>{{ loop.index }}</td>
+              <td>{{ a.patient_name }}</td>
+              <td>{{ a.clinic_name }}</td>
+              <td>{{ a.appointment_date }}</td>
+              <td>{{ a.status }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <div class="empty">No appointments found.</div>
+      {% endif %}
+    </div>
+  </div>
+
+</div>
+
+<div id="confirmModal">
+  <div id="confirmBox">
+    <p id="confirmText"></p>
+    <div id="confirmActions">
+      <button id="confirmCancel">Cancel</button>
+      <button id="confirmOk">Delete</button>
+    </div>
+  </div>
+</div>
+<div id="toast"></div>
+
+<script>
+// Sidebar Toggle
+function toggleSidebar(){ document.getElementById('sidebar').classList.toggle('show'); }
+
+// Tabs Navigation
+document.querySelectorAll('.sidebar a').forEach(link=>{
+  link.addEventListener('click',()=>{
+    const tabId = link.dataset.tab;
+    document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    document.querySelectorAll('.sidebar a').forEach(a=>a.classList.remove('active'));
+    link.classList.add('active');
+  });
+});
+
+// Toast
+function showToast(message,type='success'){
+  const toast=document.getElementById('toast'); toast.textContent=message; toast.className=type; toast.style.display='block';
+  setTimeout(()=>{toast.style.display='none';},2500);
+}
+
+// Confirm Modal
+function openConfirm(text,onOk){
+  const modal=document.getElementById('confirmModal');
+  const textEl=document.getElementById('confirmText');
+  const okBtn=document.getElementById('confirmOk');
+  const cancelBtn=document.getElementById('confirmCancel');
+  textEl.textContent=text;
+  modal.style.display='flex';
+  function close(){ modal.style.display='none'; okBtn.removeEventListener('click',confirm); cancelBtn.removeEventListener('click',cancel);}
+  function confirm(){ close(); onOk(); }
+  function cancel(){ close(); }
+  okBtn.addEventListener('click',confirm); cancelBtn.addEventListener('click',cancel);
+}
+
+// Delete Handlers
+function attachDeleteHandlers(){
+  document.querySelectorAll('.delete-btn[data-user-id]').forEach(btn=>{
+    btn.addEventListener('click',()=>{ const id=btn.dataset.userId;
+      openConfirm(`Delete this user?`,async()=>{
+        try{ const res=await fetch(`/admin/delete_user/${id}`,{method:'POST',credentials:'same-origin'});
+          const data=await res.json();
+          if(data.success){ document.querySelector(`tr[data-user-id="${id}"]`)?.remove(); showToast('User deleted'); }
+          else showToast(data.message||'Error deleting user','error');
+        }catch{showToast('Network error','error');}
+      });
+    });
+  });
+  document.querySelectorAll('.delete-btn[data-clinic-id]').forEach(btn=>{
+    btn.addEventListener('click',()=>{ const id=btn.dataset.clinicId;
+      openConfirm(`Delete this clinic?`,async()=>{
+        try{ const res=await fetch(`/admin/delete_clinic/${id}`,{method:'POST',credentials:'same-origin'});
+          const data=await res.json();
+          if(data.success){ document.querySelector(`tr[data-clinic-id="${id}"]`)?.remove(); showToast('Clinic deleted'); }
+          else showToast(data.message||'Error deleting clinic','error');
+        }catch{showToast('Network error','error');}
+      });
+    });
+  });
+}
+attachDeleteHandlers();
+
+// Search
+function setupSearch(inputId,tableId,columnIndex){
+  const input=document.getElementById(inputId);
+  const table=document.getElementById(tableId);
+  input.addEventListener('keyup',()=>{
+    const filter=input.value.toLowerCase();
+    table.querySelectorAll('tbody tr').forEach(row=>{
+      const text=row.cells[columnIndex].textContent.toLowerCase();
+      row.style.display=text.includes(filter)?'':'none';
+    });
+  });
+}
+setupSearch('searchUsers','usersTable',1);
+setupSearch('searchClinics','clinicsTable',1);
+setupSearch('searchAppointments','appointmentsTable',1);
+
+// Charts
+const usersChart = new Chart(document.getElementById('usersChart'), {
+  type:'bar',
+  data:{ labels:[{% for u in users %}'{{ u.name }}'{% if not loop.last %}, {% endif %}{% endfor %}], datasets:[{label:'Users', data:[{% for u in users %}1{% if not loop.last %}, {% endif %}{% endfor %}], backgroundColor:'#007b5e'}] },
+  options:{responsive:true, plugins:{legend:{display:false}}, scales:{y:{beginAtZero:true}}}
+});
+const clinicsChart = new Chart(document.getElementById('clinicsChart'), {
+  type:'bar',
+  data:{ labels:[{% for c in clinics %}'{{ c.clinic_name }}'{% if not loop.last %}, {% endif %}{% endfor %}], datasets:[{label:'Clinics', data:[{% for c in clinics %}1{% if not loop.last %}, {% endif %}{% endfor %}], backgroundColor:'#16a34a'}] },
+  options:{responsive:true, plugins:{legend:{display:false}}, scales:{y:{beginAtZero:true}}}
+});
+const appointmentsChart = new Chart(document.getElementById('appointmentsChart'), {
+  type:'doughnut',
+  data:{ labels:['Pending','Done','Declined'], datasets:[{data:[
+    {{ status_counts['Pending'] if 'Pending' in status_counts else 0 }},
+    {{ status_counts['Done'] if 'Done' in status_counts else 0 }},
+    {{ status_counts['Declined'] if 'Declined' in status_counts else 0 }}
+  ], backgroundColor:['#f59e0b','#16a34a','#ef4444']}]},
+  options:{responsive:true, plugins:{legend:{position:'bottom'}}}
+});
+</script>
+</body>
+</html>

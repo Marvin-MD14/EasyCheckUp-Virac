@@ -1,4 +1,4 @@
-/* ===== BASE ===== */
+
 * {
   margin: 0;
   padding: 0;
@@ -11,7 +11,6 @@ body {
   overflow-x: hidden;
 }
 
-/* ===== NAVBAR ===== */
 .navbar {
   background: #ffffff;
   display: flex;
@@ -50,7 +49,7 @@ body {
   color: #00b894;
 }
 
-/* ===== LOGIN BUTTONS ===== */
+
 .login-buttons {
   display: flex;
   gap: 10px;
@@ -87,7 +86,7 @@ body {
   transform: translateY(-2px);
 }
 
-/* ===== HERO ===== */
+
 .hero {
   position: relative;
   display: flex;
@@ -172,7 +171,7 @@ body {
   color: #fff;
 }
 
-/* ===== SERVICES ===== */
+
 .services {
   text-align: center;
   padding: 5rem 8%;
@@ -243,7 +242,6 @@ body {
   line-height: 1.5;
 }
 
-/* ===== CLINIC CARDS ===== */
 .clinics {
   background: #f9fafc;
   padding: 4rem 5%;
@@ -290,7 +288,7 @@ body {
   padding: 10px 20px;
 }
 
-/* ===== MODAL ===== */
+
 .modal {
   display: none;
   position: fixed;
@@ -335,7 +333,7 @@ body {
   cursor: pointer;
 }
 
-/* ===== FOOTER ===== */
+
 footer {
   background: #0a1f44;
   color: #fff;
@@ -419,14 +417,14 @@ footer {
   font-size: 0.9rem;
 }
 
-/* Hamburger toggle hidden on desktop */
+
 .menu-toggle {
   display: none;
   font-size: 2rem;
   cursor: pointer;
 }
 
-/* Mobile/iPad styles */
+
 @media screen and (max-width: 1024px) {
   #navMenu {
     display: none;
@@ -481,7 +479,6 @@ footer {
   }
 }
 
-/* ===== RESPONSIVE FOOTER ===== */
 @media (max-width: 768px) {
   .footer-content {
     flex-direction: column;
@@ -497,9 +494,7 @@ footer {
     justify-content: center;
   }
 }
-/* ===== GLOBAL RESPONSIVE FIXES ===== */
 
-/* Large tablets and smaller laptops */
 @media (max-width: 1024px) {
   .hero {
     flex-direction: column;
@@ -530,7 +525,7 @@ footer {
   }
 }
 
-/* Tablets and medium devices */
+
 @media (max-width: 768px) {
   .navbar {
     flex-direction: column;
@@ -593,7 +588,7 @@ footer {
   }
 }
 
-/* Small phones and compact screens */
+
 @media (max-width: 480px) {
   .navbar ul {
     flex-direction: column;

@@ -1,0 +1,202 @@
+
+
+
+
+
+cd C:\xampp1\htdocs\EasyCheackUp
+python app.py
+
+
+cd C:\xampp1\htdocs\EasyCheackUp
+set FLASK_APP=app.py && set FLASK_ENV=development && python -m flask run --host=0.0.0.0 --port=5000
+
+
+
+
+
+
+
+"fever": "General Medicine", "lagnat": "General Medicine",
+    "headache": "General Medicine", "sakit ng ulo": "General Medicine",
+    "cold": "General Medicine", "sipon": "General Medicine",
+    "flu": "General Medicine", "trangkaso": "General Medicine",
+    "fatigue": "General Medicine", "pagod": "General Medicine",
+    "nausea": "General Medicine", "pagduduwal": "General Medicine",
+
+    "toothache": "Dentistry", "sakit ng ngipin": "Dentistry",
+    "cavities": "Dentistry", "kabulok ng ngipin": "Dentistry",
+    "gum pain": "Dentistry", "masakit ang gilagid": "Dentistry",
+
+    "acne": "Dermatology", "taghiyawat": "Dermatology",
+    "rash": "Dermatology", "pantal": "Dermatology",
+    "eczema": "Dermatology", "pantal-pantal": "Dermatology",
+    "itchy skin": "Dermatology", "makating balat": "Dermatology",
+
+    "eye pain": "Ophthalmology", "sakit sa mata": "Ophthalmology",
+    "blurred vision": "Ophthalmology", "malabong paningin": "Ophthalmology",
+    "red eyes": "Ophthalmology", "namumula ang mata": "Ophthalmology",
+    "eye infection": "Ophthalmology", "impeksyon sa mata": "Ophthalmology",
+
+    "ear pain": "ENT", "sakit ng tainga": "ENT",
+    "sore throat": "ENT", "masakit na lalamunan": "ENT",
+    "nasal congestion": "ENT", "baradong ilong": "ENT",
+    "tinnitus": "ENT", "ugong sa tainga": "ENT",
+
+    "child fever": "Pediatrics", "lagnat ng bata": "Pediatrics",
+    "vaccination": "Pediatrics", "bakuna": "Pediatrics",
+    "diarrhea": "Pediatrics", "tatae": "Pediatrics",
+    "cough": "Pediatrics", "ubo": "Pediatrics",
+
+    "high blood pressure": "Internal Medicine - Adult Disease",
+    "mataas na presyon": "Internal Medicine - Adult Disease",
+    "diabetes": "Internal Medicine - Adult Disease",
+    "sakit sa asukal": "Internal Medicine - Adult Disease",
+    "cholesterol": "Internal Medicine - Adult Disease",
+    "kolesterol": "Internal Medicine - Adult Disease",
+
+    "pregnancy check": "OB-Gyne", "pagbubuntis": "OB-Gyne",
+    "menstrual pain": "OB-Gyne", "sakit ng regla": "OB-Gyne",
+    "abnormal bleeding": "OB-Gyne", "hindi normal na pagdurugo": "OB-Gyne"
+
+
+
+
+
+     // --- Modal Logic for Find Clinics ---
+  const btnFindClinics = document.getElementById('btnFindClinics');
+  const modal = document.getElementById('findClinicModal');
+  const spanClose = modal.querySelector('.close');
+
+  btnFindClinics.addEventListener('click', (e) => {
+    e.preventDefault();
+    modal.style.display = 'block';
+  });
+
+  spanClose.addEventListener('click', () => modal.style.display = 'none');
+
+  window.addEventListener('click', (e) => {
+    if (e.target === modal) modal.style.display = 'none';
+  });
+
+  // --- Clinic Search & Symptom Mapping ---
+  const clinicSearch = document.getElementById('clinicSearch');
+  const clearSearchBtn = document.getElementById('clearSearch');
+
+  // Full Symptom Mapping (English + Tagalog)
+  const symptomMap = {
+    "fever": "General Medicine", "lagnat": "General Medicine",
+    "headache": "General Medicine", "sakit ng ulo": "General Medicine",
+    "cold": "General Medicine", "sipon": "General Medicine",
+    "flu": "General Medicine", "trangkaso": "General Medicine",
+    "fatigue": "General Medicine", "pagod": "General Medicine",
+    "nausea": "General Medicine", "pagduduwal": "General Medicine",
+
+    "toothache": "Dentistry", "sakit ng ngipin": "Dentistry",
+    "cavities": "Dentistry", "kabulok ng ngipin": "Dentistry",
+    "gum pain": "Dentistry", "masakit ang gilagid": "Dentistry",
+
+    "acne": "Dermatology", "taghiyawat": "Dermatology",
+    "rash": "Dermatology", "pantal": "Dermatology",
+    "eczema": "Dermatology", "pantal-pantal": "Dermatology",
+    "itchy skin": "Dermatology", "makating balat": "Dermatology",
+
+    "eye pain": "Ophthalmology", "sakit sa mata": "Ophthalmology",
+    "blurred vision": "Ophthalmology", "malabong paningin": "Ophthalmology",
+    "red eyes": "Ophthalmology", "namumula ang mata": "Ophthalmology",
+    "eye infection": "Ophthalmology", "impeksyon sa mata": "Ophthalmology",
+
+    "ear pain": "ENT", "sakit ng tainga": "ENT",
+    "sore throat": "ENT", "masakit na lalamunan": "ENT",
+    "nasal congestion": "ENT", "baradong ilong": "ENT",
+    "tinnitus": "ENT", "ugong sa tainga": "ENT",
+
+    "child fever": "Pediatrics", "lagnat ng bata": "Pediatrics",
+    "vaccination": "Pediatrics", "bakuna": "Pediatrics",
+    "diarrhea": "Pediatrics", "tatae": "Pediatrics",
+    "cough": "Pediatrics", "ubo": "Pediatrics",
+
+    "high blood pressure": "Internal Medicine - Adult Disease",
+    "mataas na presyon": "Internal Medicine - Adult Disease",
+    "diabetes": "Internal Medicine - Adult Disease",
+    "sakit sa asukal": "Internal Medicine - Adult Disease",
+    "cholesterol": "Internal Medicine - Adult Disease",
+    "kolesterol": "Internal Medicine - Adult Disease",
+
+    "pregnancy check": "OB-Gyne", "pagbubuntis": "OB-Gyne",
+    "menstrual pain": "OB-Gyne", "sakit ng regla": "OB-Gyne",
+    "abnormal bleeding": "OB-Gyne", "hindi normal na pagdurugo": "OB-Gyne"
+  };
+
+  function filterClinics() {
+    const query = clinicSearch.value.trim().toLowerCase();
+    const clinicItems = document.querySelectorAll('.clinic-item');
+
+    clinicItems.forEach(item => {
+      const name = item.querySelector('.clinic-basic-info h3').textContent.toLowerCase();
+      const spec = item.querySelector('.clinic-basic-info div:nth-child(3)').textContent.toLowerCase();
+      const address = item.querySelector('.clinic-basic-info div:nth-child(4)').textContent.toLowerCase();
+
+      // Check if query matches any symptom substring
+      let matchedSpec = '';
+      for (let symptom in symptomMap) {
+        if (symptom.includes(query)) {
+          matchedSpec = symptomMap[symptom].toLowerCase();
+          break;
+        }
+      }
+
+      if (
+        !query || // show all if empty
+        name.includes(query) ||
+        spec.includes(query) ||
+        address.includes(query) ||
+        (matchedSpec && spec.includes(matchedSpec))
+      ) {
+        item.style.display = 'flex';
+      } else {
+        item.style.display = 'none';
+      }
+    });
+  }
+
+  clinicSearch.addEventListener('input', filterClinics);
+
+  // --- Clear Search Button ---
+  clearSearchBtn.addEventListener('click', () => {
+    clinicSearch.value = '';
+    filterClinics(); // show all clinics
+  });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  

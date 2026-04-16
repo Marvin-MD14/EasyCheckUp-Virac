@@ -1,4 +1,4 @@
-/* General body styling */
+
 body {
   margin: 0;
   font-family: 'Segoe UI', sans-serif;
@@ -9,14 +9,14 @@ body {
   min-height: 100vh;
 }
 
-/* Container for auth forms */
+
 .auth-container {
   width: 100%;
   max-width: 400px;
   padding: 20px;
 }
 
-/* Card */
+
 .auth-card {
   background: #fff;
   padding: 30px 25px;
@@ -30,21 +30,21 @@ body {
   transform: translateY(-3px);
 }
 
-/* Title */
+
 .auth-card h2 {
   margin-bottom: 25px;
   color: #1f8e5a;
   font-size: 24px;
 }
 
-/* Input group */
+
 .input-group {
   position: relative;
   margin-bottom: 20px;
   text-align: left;
 }
 
-/* Lock icon on the left */
+
 .input-group i.lock-icon {
   position: absolute;
   left: 12px;
@@ -54,7 +54,7 @@ body {
   font-size: 18px;
 }
 
-/* Eye icon on the right */
+
 .input-group i.toggle-password {
   position: absolute;
   right: 12px;
@@ -65,10 +65,9 @@ body {
   cursor: pointer;
 }
 
-/* Input fields */
 .input-group input {
   width: 100%;
-  padding: 12px 40px 12px 40px; /* left for lock, right for eye */
+  padding: 12px 40px 12px 40px;
   border: 1px solid #ccc;
   border-radius: 8px;
   font-size: 16px;
@@ -80,7 +79,7 @@ body {
   outline: none;
 }
 
-/* Buttons */
+
 .btn-auth {
   width: 100%;
   padding: 12px;
@@ -97,7 +96,6 @@ body {
   background-color: #166c44;
 }
 
-/* Register link */
 .register-link {
   margin-top: 15px;
   font-size: 14px;
@@ -114,7 +112,7 @@ body {
   text-decoration: underline;
 }
 
-/* Responsive adjustments */
+
 @media (max-width: 500px) {
   .auth-card {
     padding: 25px 15px;
@@ -126,7 +124,7 @@ body {
 
   .input-group input {
     font-size: 14px;
-    padding: 10px 35px 10px 35px; /* adjust for smaller screens */
+    padding: 10px 35px 10px 35px; 
   }
 
   .input-group i.lock-icon,

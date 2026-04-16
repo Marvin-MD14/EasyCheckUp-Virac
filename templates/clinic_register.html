@@ -5,24 +5,45 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>DearDoc | Clinic Register</title>
   <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
   <style>
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: url('{{ url_for("static", filename="img/back.png") }}') no-repeat center center/cover;
+      font-family: 'Poppins', sans-serif;
+      position: relative;
+      overflow-x: hidden;
+      padding: 20px 0;
+    }
+
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: inherit;
+      filter: blur(10px);
+      transform: scale(1.1);
+      z-index: 0;
+    }
+
     .auth-card {
       background: linear-gradient(145deg, #ffffff, #e0f7f4);
-      padding: 35px 25px;
+      padding: 30px 25px;
       border-radius: 15px;
       box-shadow: 0 6px 25px rgba(0,0,0,0.15);
       text-align: center;
-      transition: 0.3s ease, box-shadow 0.3s ease;
       position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 450px;
     }
 
-    .auth-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-    }
-
-    /* Back button */
     .back-btn {
       position: absolute;
       top: 15px;
@@ -32,22 +53,17 @@
       color: #1f8e5a;
       font-size: 20px;
       cursor: pointer;
-      transition: 0.3s;
-    }
-
-    .back-btn:hover {
-      color: #166c44;
     }
 
     .auth-card h2 {
-      margin-bottom: 30px;
+      margin-bottom: 20px;
       color: #1f8e5a;
-      font-size: 24px;
+      font-size: 22px;
     }
 
     .input-group {
       position: relative;
-      margin-bottom: 20px;
+      margin-bottom: 12px;
       text-align: left;
     }
 
@@ -58,6 +74,7 @@
       transform: translateY(-50%);
       color: #888;
       font-size: 18px;
+      z-index: 2;
     }
 
     .input-group i.toggle-password {
@@ -68,20 +85,26 @@
       font-size: 18px;
       color: #888;
       cursor: pointer;
+      z-index: 2;
     }
 
-    .input-group input {
+    .input-group input, .input-group select {
       width: 100%;
-      padding: 12px 40px 12px 40px;
+      padding: 10px 40px;
       border: 1px solid #ccc;
       border-radius: 10px;
-      font-size: 16px;
+      font-size: 14px;
       box-sizing: border-box;
+      background-color: white;
     }
 
-    .input-group input:focus {
-      border-color: #1f8e5a;
-      outline: none;
+    #registerMap {
+      height: 180px;
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      z-index: 1;
     }
 
     .btn-auth {
@@ -94,104 +117,221 @@
       font-size: 16px;
       cursor: pointer;
       transition: 0.3s;
+      font-weight: 600;
     }
 
-    .btn-auth:hover {
-      background-color: #166c44;
-    }
+    .btn-auth:hover { background-color: #166c44; }
 
-    .register-link {
-      margin-top: 15px;
-      font-size: 14px;
-      text-align: center;
-    }
-
-    .register-link a {
-      color: #1f8e5a;
-      text-decoration: none;
+    #errorMsg {
+      color: #e74c3c;
+      font-size: 13px;
+      margin-bottom: 10px;
+      display: none;
       font-weight: 500;
     }
 
-    .register-link a:hover {
-      text-decoration: underline;
+    .modal {
+      position: fixed;
+      z-index: 2000;
+      left: 0; top: 0; width: 100%; height: 100%;
+      background-color: rgba(0,0,0,0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
     }
-
-    @media (max-width: 500px) {
-      .auth-card {
-        padding: 25px 15px;
-      }
-      .auth-card h2 {
-        font-size: 20px;
-      }
-      .input-group input {
-        font-size: 14px;
-        padding: 10px 35px 10px 35px;
-      }
-      .input-group i.lock-icon,
-      .input-group i.toggle-password {
-        font-size: 16px;
-      }
-      .btn-auth {
-        font-size: 14px;
-        padding: 10px;
-      }
+    .modal-content {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      width: 85%;
+      max-width: 380px;
+      text-align: center;
+      position: relative;
+    }
+    .close { 
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      cursor: pointer; 
+      font-size: 24px; 
+      color: #888;
+    }
+    .modal-btn {
+      margin-top: 20px;
+      padding: 10px 30px;
+      background: #1f8e5a;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: 600;
     }
   </style>
 </head>
 <body>
-  <div class="auth-container">
-    <div class="auth-card">
-      <button class="back-btn" onclick="history.back()"><i class='bx bx-arrow-back'></i></button>
-      <h2><i class='bx bx-clinic'></i> Clinic Register</h2>
-      <form action="/clinic/register" method="POST">
+  <div class="auth-card">
+    <button class="back-btn" onclick="history.back()"><i class='bx bx-arrow-back'></i></button>
+    <h2><i class='bx bx-plus-medical'></i> Clinic Register</h2>
 
-        <div class="input-group">
-          <i class='bx bx-user lock-icon'></i>
-          <input type="text" name="clinic_name" placeholder="Clinic Name" required>
-        </div>
+    <form id="clinicForm" action="/clinic/register" method="POST">
+      <div class="input-group">
+        <i class='bx bx-clinic lock-icon'></i>
+        <input type="text" name="clinic_name" placeholder="Clinic Name" required>
+      </div>
 
-        <div class="input-group">
-          <i class='bx bx-envelope lock-icon'></i>
-          <input type="email" name="email" placeholder="Email" required>
-        </div>
+      <div class="input-group">
+        <i class='bx bx-envelope lock-icon'></i>
+        <input type="email" name="email" placeholder="Clinic Email Address" required>
+      </div>
 
-        <div class="input-group">
-          <i class='bx bx-phone lock-icon'></i>
-          <input type="text" name="phone" placeholder="Phone Number" required>
-        </div>
+      <div class="input-group">
+        <i class='bx bx-phone lock-icon'></i>
+        <input type="text" name="phone" placeholder="Phone Number" required>
+      </div>
 
-        <div class="input-group">
-          <i class='bx bx-lock lock-icon'></i>
-          <input type="password" name="password" placeholder="Password" required>
-          <i class='bx bx-show toggle-password'></i>
-        </div>
+      <div class="input-group">
+        <i class='bx bx-buildings lock-icon'></i>
+        <select name="municipality" id="municipality" required>
+          <option value="">Select Municipality</option>
+          <option value="Bagamanoc">Bagamanoc</option>
+          <option value="Baras">Baras</option>
+          <option value="Bato">Bato</option>
+          <option value="Caramoran">Caramoran</option>
+          <option value="Gigmoto">Gigmoto</option>
+          <option value="Pandan">Pandan</option>
+          <option value="Panganiban">Panganiban</option>
+          <option value="San Andres">San Andres</option>
+          <option value="San Miguel">San Miguel</option>
+          <option value="Viga">Viga</option>
+          <option value="Virac">Virac</option>
+        </select>
+      </div>
 
-        <div class="input-group">
-          <i class='bx bx-lock-alt lock-icon'></i>
-          <input type="password" name="confirm_password" placeholder="Confirm Password" required>
-          <i class='bx bx-show toggle-password'></i>
-        </div>
+      <div class="input-group">
+        <i class='bx bx-map-pin lock-icon'></i>
+        <select name="barangay" id="barangay" required>
+          <option value="">Select Barangay</option>
+        </select>
+      </div>
 
-        <button type="submit" class="btn-auth">Register</button>
-      </form>
+      <small style="color: #666; display: block; margin-bottom: 5px; text-align: left;">
+        <i class='bx bx-map-alt'></i> Pin Clinic Location:
+      </small>
+      <div id="registerMap"></div>
+      
+      <input type="hidden" name="latitude" id="reg_lat" value="13.5833">
+      <input type="hidden" name="longitude" id="reg_lng" value="124.2333">
 
-      <p class="register-link">Already have an account? <a href="/clinic/login">Login here</a></p>
+      <div class="input-group">
+        <i class='bx bx-lock lock-icon'></i>
+        <input type="password" name="password" id="password" placeholder="Password" required>
+        <i class='bx bx-show toggle-password'></i>
+      </div>
+
+      <div class="input-group">
+        <i class='bx bx-lock-alt lock-icon'></i>
+        <input type="password" name="confirm_password" id="confirm_password" placeholder="Confirm Password" required>
+        <i class='bx bx-show toggle-password'></i>
+      </div>
+
+      <p id="errorMsg"></p>
+      <button type="submit" class="btn-auth">Register Clinic</button>
+    </form>
+
+    <p class="register-link">Already have an account? <a href="/clinic/login">Login here</a></p>
+  </div>
+
+  <div id="messageModal" class="modal">
+    <div class="modal-content">
+      <span id="closeModal" class="close">&times;</span>
+      <p id="modalMessage" style="font-weight: 500;"></p>
+      <button class="modal-btn" onclick="document.getElementById('messageModal').style.display='none'">OK</button>
     </div>
   </div>
 
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
-    // Toggle password visibility
+    const barangayData = {
+        "Bagamanoc": ["Antipolo", "Bacak", "Bagatabao", "Bugao", "Cahan", "Hinipaan", "Magsaysay", "Poblacion", "Quezon", "Quigaray", "Sagrada", "Salvacion", "San Isidro", "San Rafael", "San Vicente", "Santa Mesa", "Santa Teresa", "Suchan"],
+        "Baras": ["Abihao", "Agban", "Bagong Sirang", "Batolinao", "Benticayan", "Buenavista", "Caragumihan", "Danao", "Eastern Poblacion", "Ginitligan", "Guinsaanan", "J. M. Alberto", "Macutal", "Moning", "Nagbarorong", "Osmeña", "P. Teston", "Paniquihan", "Puraran", "Putsan", "Quezon", "Rizal", "Sagrada", "Salvacion", "San Lorenzo", "San Miguel", "Santa Maria", "Tilod", "Western Poblacion"],
+        "Bato": ["Aroyao Pequeño", "Bagumbayan", "Banawang", "Batalay", "Binanuahan", "Bote", "Buenavista", "Cabugao", "Cagraray", "Carorian", "Guinobatan", "Ilawod", "Libjo", "Libod Poblacion", "Marinawa", "Mintay", "Oguis", "Pananaogan", "San Andres", "San Pedro", "San Roque", "Santa Isabel", "Sibacungan", "Sipi", "Talisay", "Tamburan", "Tilis"],
+        "Caramoran": ["Baybay", "Bocon", "Bothoan", "Buenavista", "Bulalacao", "Camburo", "Dariao", "Datag East", "Datag West", "Guiamlong", "Hitoma", "Icanbato", "Inalmasinan", "Iyao", "Mabini", "Maui", "Maysuran", "Milaviga", "Obi", "Panique", "Sabangan", "Sabloyon", "Salvacion", "Supang", "Toytoy", "Tubli", "Tucao"],
+        "Gigmoto": ["Biong", "Dororian", "Poblacion District I", "Poblacion District II", "Poblacion District III", "San Pedro", "San Vicente", "Sicmil", "Sioron"],
+        "Pandan": ["Bagawang", "Balagñonan", "Baldoc", "Canlubi", "Catamban", "Cobo", "Hiyop", "Libod", "Lourdes", "Lumabao", "Marambong", "Napo", "Oga", "Pandan del Norte", "Pandan del Sur", "Panuto", "Porot", "Salvacion", "San Andres", "San Isidro", "San Rafael", "San Roque", "Santa Cruz", "Tabugoc", "Tokio", "Wagdas"],
+        "Panganiban": ["Alinawan", "Babaguan", "Bagong Bayan", "Burabod", "Cabuyoan", "Cagdarao", "Mabini", "Maculiw", "Panay", "Salvacion", "San Antonio", "San Joaquin", "San Jose", "San Juan", "San Miguel", "San Nicolas", "San Pedro", "San Vicente", "Santa Ana", "Santa Maria", "Santo Santiago", "Taopon", "Tibo"],
+        "San Andres": ["Agojo", "Alibuag", "Asgad", "Bagong Sirang", "Barihay", "Batong Paloway", "Belmonte", "Bislig", "Bon-ot", "Cabcab", "Cabungahan", "Carangag", "Catagbacan", "Codon", "Comagaycay", "Datag", "Divino Rostro", "Esperanza", "Hilawan", "Lictin", "Lubas", "Manambrag", "Mayngaway", "Palawig", "Puting Baybay", "Rizal", "Salvacion", "San Isidro", "San Jose", "San Roque", "San Vicente", "Santa Cruz", "Sapang Palay", "Tibang", "Timbaan", "Tominawog", "Wagdas", "Yocti"],
+        "San Miguel": ["Atsan", "Balatohan", "Boton", "Buhi", "Dayawa", "J. M. Alberto", "Katipunan", "Kilikilihan", "Mabato", "Obo", "Pacogon", "Pagsangahan", "Pangilao", "Paraiso", "Poblacion District II", "Poblacion District III", "Progreso", "Salvacion", "San Juan", "San Marcos", "Santa Elena", "Siay", "Solong", "Tobrehon"],
+        "Viga": ["Almojuela", "Ananong", "Asuncion", "Batohonan", "Begonia", "Botinagan", "Buenavista", "Burgos", "Del Pilar", "Mabini", "Magsaysay", "Ogbong", "Osmeña", "Pedro Vera", "Peñafrancia", "Quezon", "Quirino", "Rizal", "Roxas", "Sagrada", "San Isidro", "San Jose Oco", "San Jose Poblacion", "San Pedro", "San Roque", "San Vicente", "Santa Rosa", "Soboc", "Tambongon", "Tinago", "Villa Aurora"],
+        "Virac": ["Antipolo del Norte", "Antipolo del Sur", "Balite", "Batag", "Bigaa", "Buenavista", "Buyo", "Cabihian", "Calabnigan", "Calampong", "Calatagan Proper", "Calatagan Tibang", "Capilihan", "Casoocan", "Cavinitan", "Concepcion", "Constantino", "Danicop", "Dugui San Isidro", "Dugui San Vicente", "Dugui Too", "F. Tacorda Village", "Francia", "Gogon Centro", "Gogon Sirangan", "Hawan Grande", "Hawan Ilaya", "Hicming", "Ibong Sapa", "Igang", "Juan M. Alberto", "Lanao", "Magnesia del Norte", "Magnesia del Sur", "Marcelo Alberto", "Marilima", "Pajo Baguio", "Pajo San Isidro", "Palnab del Norte", "Palnab del Sur", "Palta Big", "Palta Salvacion", "Palta Small", "Rawis", "Salvacion", "San Isidro Village", "San Jose", "San Juan", "San Pablo", "San Pedro", "San Roque", "San Vicente", "Santa Cruz", "Santa Elena", "Santo Cristo", "Santo Domingo", "Santo Niño", "Simamla", "Sogod-Simamla", "Sogod-Tibgao", "Talisoy", "Tubaon", "Valencia"]
+    };
+
+    // Initialize Map
+    var regMap = L.map('registerMap').setView([13.5833, 124.2333], 12);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(regMap);
+    var marker = L.marker([13.5833, 124.2333], {draggable: true}).addTo(regMap);
+
+    marker.on('dragend', function() {
+        let pos = marker.getLatLng();
+        document.getElementById('reg_lat').value = pos.lat;
+        document.getElementById('reg_lng').value = pos.lng;
+    });
+
+    const muniSelect = document.getElementById('municipality');
+    const brgySelect = document.getElementById('barangay');
+
+    muniSelect.addEventListener('change', function() {
+        const selectedMuni = this.value;
+        brgySelect.innerHTML = '<option value="">Select Barangay</option>';
+        if (barangayData[selectedMuni]) {
+            barangayData[selectedMuni].forEach(brgy => {
+                let opt = document.createElement('option');
+                opt.value = brgy;
+                opt.textContent = brgy;
+                brgySelect.appendChild(opt);
+            });
+        }
+    });
+
+    brgySelect.addEventListener('change', function() {
+        if (!this.value) return;
+        const address = `${this.value}, ${muniSelect.value}, Catanduanes, Philippines`;
+        fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(address)}`)
+            .then(res => res.json())
+            .then(data => {
+                if (data.length > 0) {
+                    let lat = data[0].lat;
+                    let lon = data[0].lon;
+                    regMap.setView([lat, lon], 15);
+                    marker.setLatLng([lat, lon]);
+                    document.getElementById('reg_lat').value = lat;
+                    document.getElementById('reg_lng').value = lon;
+                }
+            });
+    });
+
     document.querySelectorAll(".toggle-password").forEach(icon => {
       icon.addEventListener("click", () => {
         const input = icon.previousElementSibling;
-        if (input.type === "password") {
-          input.type = "text";
-          icon.classList.replace("bx-show", "bx-hide");
-        } else {
-          input.type = "password";
-          icon.classList.replace("bx-hide", "bx-show");
-        }
+        input.type = input.type === "password" ? "text" : "password";
+        icon.classList.toggle("bx-show");
+        icon.classList.toggle("bx-hide");
       });
+    });
+
+    // Flash Message Modal
+    document.addEventListener("DOMContentLoaded", () => {
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            const modal = document.getElementById("messageModal");
+            const modalMsg = document.getElementById("modalMessage");
+            modalMsg.textContent = "{{ message }}";
+            modalMsg.style.color = "{{ category }}" === 'success' ? '#1f8e5a' : '#e74c3c';
+            modal.style.display = "flex";
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+      document.getElementById("closeModal").onclick = () => { document.getElementById("messageModal").style.display = "none"; };
     });
   </script>
 </body>

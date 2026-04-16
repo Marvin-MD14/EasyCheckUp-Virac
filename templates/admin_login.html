@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DearDoc | Admin Login</title>
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: url('{{ url_for("static", filename="img/back.png") }}') no-repeat center center/cover;
+      font-family: 'Poppins', sans-serif;
+      position: relative;
+      overflow: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: inherit;
+      filter: blur(10px);
+      transform: scale(1.1);
+      z-index: 0;
+    }
+
+    .auth-card {
+      background: linear-gradient(145deg, #ffffff, #e0f7f4);
+      padding: 40px 35px;
+      border-radius: 15px;
+      box-shadow: 0 6px 25px rgba(0,0,0,0.15);
+      text-align: center;
+      transition: 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+      z-index: 1;
+      width: 350px;
+      max-width: 90%;
+    }
+
+    .auth-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    .back-btn {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background: none;
+      border: none;
+      color: #1f8e5a;
+      font-size: 20px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .back-btn:hover {
+      color: #166c44;
+    }
+
+    .auth-card h2 {
+      margin-bottom: 30px;
+      color: #1f8e5a;
+      font-size: 24px;
+    }
+
+    .input-group {
+      position: relative;
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    .input-group i.lock-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #888;
+      font-size: 18px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 12px 40px 12px 40px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+
+    .input-group input:focus {
+      border-color: #1f8e5a;
+      outline: none;
+    }
+
+    .btn-auth {
+      width: 100%;
+      padding: 12px;
+      background-color: #1f8e5a;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn-auth:hover {
+      background-color: #166c44;
+    }
+
+    .error {
+      color: red;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="auth-container">
+    <div class="auth-card">
+      <button class="back-btn" onclick="history.back()"><i class='bx bx-arrow-back'></i></button>
+      <h2><i class='bx bx-shield-quarter'></i> Admin Login</h2>
+
+      {% if error %}
+        <p class="error">{{ error }}</p>
+      {% endif %}
+
+      <form method="POST" action="/admin/login">
+        <div class="input-group">
+          <i class='bx bx-user lock-icon'></i>
+          <input type="text" name="username" placeholder="Username" required>
+        </div>
+
+        <div class="input-group">
+          <i class='bx bx-lock lock-icon'></i>
+          <input type="password" name="password" placeholder="Password" required>
+        </div>
+
+        <button type="submit" class="btn-auth">Login</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

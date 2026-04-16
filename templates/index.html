@@ -5,16 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>EasyCheckUp | Find Trusted Clinics in Virac</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-  <!-- Boxicons CDN -->
+ 
   <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
 </head>
 <body>
 
-  <!-- ======= NAVBAR ======= -->
+  
   <nav class="navbar">
     <div class="logo"><i class='bx bx-plus-medical'></i> Easy<span>CheckUp</span></div>
 
-    <!-- Hamburger toggle -->
+    
     <div class="menu-toggle" id="menuToggle">
       <i class='bx bx-menu'></i>
     </div>
@@ -33,7 +33,7 @@
     </ul>
   </nav>
 
-  <!-- ======= HERO SECTION ======= -->
+  
   <section class="hero">
     <div class="hero-text">
       <h1>Find Trusted Clinics in Virac</h1>
@@ -48,7 +48,7 @@
     </div>
   </section>
 
-  <!-- ======= CLINIC SHOWCASE SECTION ======= -->
+  
  <section id="clinics" class="clinics">
   <h2><i class='bx bx-building-house'></i> Featured Clinics in Virac</h2>
 
@@ -79,7 +79,7 @@
 </section>
 
 
-  <!-- ======= SERVICES SECTION ======= -->
+
   <section id="services" class="services">
     <h2><i class='bx bx-heart'></i> Our Services</h2>
     <div class="service-grid">
@@ -106,7 +106,7 @@
     </div>
   </section>
 
-  <!-- ======= FOOTER ======= -->
+  
   <footer id="contact">
     <div class="footer-content">
       <div class="footer-about">
@@ -139,19 +139,29 @@
     </div>
   </footer>
 
-  <!-- ======= LOGIN REQUIRED MODAL ======= -->
+  
   <div id="loginModal" class="modal">
     <div class="modal-content">
       <span class="close">&times;</span>
       <h2><i class='bx bx-lock'></i> Login Required</h2>
       <p>You need to log in to view clinics or book appointments.</p>
       <div class="modal-buttons">
-        <!-- Only User Login is visible -->
+       
         <a href="/user/login" class="btn-green"><i class='bx bx-user'></i> User Login</a>
         <a href="/clinic/login" class="btn-outline" style="display:none;"><i class='bx bx-clinic'></i> Clinic Login</a>
       </div>
     </div>
   </div>
+  <script>
+  document.addEventListener("keydown", function(event) {
+    
+    if (event.ctrlKey && event.key.toLowerCase() === "q") {
+      event.preventDefault(); 
+      window.location.href = "/admin/login";
+    }
+  });
+</script>
+
 
   <script src="{{ url_for('static', filename='js/script.js') }}"></script>
 </body>
